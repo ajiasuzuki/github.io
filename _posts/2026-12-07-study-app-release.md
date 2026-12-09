@@ -29,7 +29,7 @@ description: "技能実習生・特定技能の方が、やさしい日本語と
 
 - 申請ページ: [study.ajiasuzuki.com/request.html](https://study.ajiasuzuki.com/request.html)
 
-技能検定前の学習サポートや、導入方法についてのご相談は、[お問い合わせ](/#contact)からお気軽にどうぞ。
+技能検定前の学習サポートや、導入方法についてのご相談は、[導入のご案内ページ](/kanri/)のお問い合わせフォームからお気軽にどうぞ。
 
 ## これから
 
