@@ -146,35 +146,11 @@
   .contact-copy p{margin:0 0 24px;color:#E6EBF1;}
   .contact-copy .sub{font-size:14px;color:#D3DAE3;}
   .contact-copy .sub a{text-decoration:underline;text-underline-offset:3px;}
-  .contact-form{flex:1 1 520px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:18px 14px;align-content:start;}
-  .field{display:grid;gap:6px;}
-  .wide{grid-column:1/-1;}
-  .contact-form label.lbl,.contact-form legend{font-size:14px;padding:0;}
-  .req{display:inline-block;margin-left:6px;background:var(--mustard);color:var(--mustard-ink);border-radius:999px;padding:0 8px;font-size:11px;font-weight:700;vertical-align:1px;}
-  .contact-form input[type=text],.contact-form input[type=email],.contact-form input[type=tel],.contact-form select,.contact-form textarea{width:100%;border:2px solid transparent;border-radius:999px;padding:12px 20px;font:inherit;font-size:16px;background:var(--cream);color:var(--text);}
-  .contact-form select{appearance:none;background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A5F78' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 18px center/18px no-repeat;padding-right:48px;}
-  .contact-form textarea{border-radius:28px;min-height:120px;resize:vertical;}
-  .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:none;border-color:var(--mustard);}
-  fieldset{border:0;margin:0;padding:0;min-width:0;}
-  .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
-  .opt{position:relative;}
-  .opt input{position:absolute;opacity:0;width:1px;height:1px;}
-  .opt span{display:inline-block;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14.5px;cursor:pointer;transition:background .15s;}
-  .opt span:hover{background:rgba(255,255,255,.22);}
-  .opt input:checked + span{background:var(--white);color:var(--blue-deep);font-weight:700;}
-  .opt input:focus-visible + span{outline:3px solid var(--mustard);outline-offset:2px;}
-  .form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;}
-  .contact-form button{border:0;background:var(--mustard);color:var(--mustard-ink);border-radius:999px;padding:15px 44px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;}
-  .contact-form button:hover{background:#D9B465;}
-  .contact-form button[disabled]{opacity:.6;cursor:wait;}
-  .form-note{font-size:13px;color:#D3DAE3;}
-  .form-msg{grid-column:1/-1;margin:0;border-radius:28px;padding:18px 24px;background:var(--white);color:var(--blue-deep);font-weight:500;}
-  .form-msg[hidden]{display:none;}
-  .form-msg.err{background:var(--blush);color:#5A2A22;}
-  .thanks{flex:1 1 520px;align-self:center;background:var(--white);color:var(--text);border-radius:40px;padding:36px;}
-  .thanks h3{font-size:22px;margin-bottom:8px;}
-  .thanks p{margin:0;}
-  .thanks[hidden]{display:none;}
+  .form-card{flex:1 1 420px;align-self:center;background:var(--white);color:var(--text);border-radius:40px;padding:clamp(28px,4vw,44px);}
+  .form-card h3{font-size:24px;margin-bottom:10px;}
+  .form-card p{margin:0 0 24px;color:var(--text-soft);}
+  .form-card .btn-big{font-size:17px;padding:18px 40px;}
+  .form-card .form-note{margin:14px 0 0;font-size:13px;color:#5D6670;}
   footer{text-align:center;padding:20px 16px 36px;font-size:13px;color:#5D6670;}
   footer a{text-decoration:underline;text-underline-offset:3px;}
   @media (max-width:720px){
@@ -189,7 +165,7 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
-    .btn,.opt span{transition:none;}
+    .btn{transition:none;}
     .btn:hover{transform:none;}
   }
 </style>
@@ -358,7 +334,7 @@
       <h2>導入までの流れ</h2>
     </div>
     <ol class="flow-list">
-      <li><span class="step">STEP 1</span><h3>お問い合わせ</h3><p>下のフォームから、ご希望の内容をお送りください。</p></li>
+      <li><span class="step">STEP 1</span><h3>お問い合わせ</h3><p>お問い合わせフォームから、ご希望の内容をお送りください。</p></li>
       <li><span class="step">STEP 2</span><h3>Zoomでご説明</h3><p>実際の画面を見ながら、使い方をご説明します。</p></li>
       <li><span class="step">STEP 3</span><h3>ご契約</h3><p>利用契約書を取り交わします。</p></li>
       <li><span class="step">STEP 4</span><h3>学習スタート</h3><p>実習生のアカウントを発行して、すぐに使えます。</p></li>
@@ -376,80 +352,11 @@
         <p class="sub" style="margin-top:24px">すでにご契約の団体さまは、<a href="https://study.ajiasuzuki.com/request.html">アカウント申請ページ</a>からお申し込みください。</p>
       </div>
 
-      <form class="contact-form" id="app-form" action="https://formspree.io/f/mrenkevj" method="POST">
-        <fieldset class="field wide">
-          <legend>ご希望の内容<span class="req">必須</span></legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="ご希望の内容" value="Zoomで説明を聞きたい" required checked><span>Zoomで説明を聞きたい</span></label>
-            <label class="opt"><input type="radio" name="ご希望の内容" value="資料がほしい"><span>資料がほしい</span></label>
-            <label class="opt"><input type="radio" name="ご希望の内容" value="すぐに導入したい"><span>すぐに導入したい</span></label>
-            <label class="opt"><input type="radio" name="ご希望の内容" value="質問だけしたい"><span>質問だけしたい</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="field wide">
-          <legend>団体の種類<span class="req">必須</span></legend>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="団体の種類" value="監理団体" required><span>監理団体</span></label>
-            <label class="opt"><input type="radio" name="団体の種類" value="登録支援機関"><span>登録支援機関</span></label>
-            <label class="opt"><input type="radio" name="団体の種類" value="受入れ企業"><span>受入れ企業</span></label>
-            <label class="opt"><input type="radio" name="団体の種類" value="その他"><span>その他</span></label>
-          </div>
-        </fieldset>
-        <div class="field">
-          <label class="lbl" for="f-org">団体名・会社名<span class="req">必須</span></label>
-          <input type="text" id="f-org" name="団体名" required autocomplete="organization" placeholder="〇〇協同組合">
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-name">ご担当者さまのお名前<span class="req">必須</span></label>
-          <input type="text" id="f-name" name="お名前" required autocomplete="name" placeholder="山田 太郎">
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-email">メールアドレス<span class="req">必須</span></label>
-          <input type="email" id="f-email" name="email" required autocomplete="email" placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-tel">電話番号（任意）</label>
-          <input type="tel" id="f-tel" name="電話番号" autocomplete="tel" placeholder="03-1234-5678">
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-num">使う予定の人数</label>
-          <select id="f-num" name="利用予定人数">
-            <option value="未定">まだ決まっていない</option>
-            <option value="1〜10人">1〜10人</option>
-            <option value="11〜30人">11〜30人</option>
-            <option value="31人以上">31人以上</option>
-          </select>
-        </div>
-        <div class="field">
-          <label class="lbl" for="f-job">職種・試験</label>
-          <input type="text" id="f-job" name="職種・試験" placeholder="例：鉄筋施工 基礎級">
-        </div>
-        <fieldset class="field wide">
-          <legend>学習者の母国語（いくつでも）</legend>
-          <div class="opts">
-            <label class="opt"><input type="checkbox" name="母国語" value="タガログ語"><span>タガログ語</span></label>
-            <label class="opt"><input type="checkbox" name="母国語" value="英語"><span>英語</span></label>
-            <label class="opt"><input type="checkbox" name="母国語" value="インドネシア語"><span>インドネシア語</span></label>
-            <label class="opt"><input type="checkbox" name="母国語" value="ベトナム語"><span>ベトナム語</span></label>
-            <label class="opt"><input type="checkbox" name="母国語" value="その他"><span>その他</span></label>
-          </div>
-        </fieldset>
-        <div class="field wide">
-          <label class="lbl" for="f-message">ご質問・ご要望（任意）</label>
-          <textarea id="f-message" name="ご質問・ご要望" placeholder="Zoomのご希望日時、試験の時期など、なんでもご記入ください"></textarea>
-        </div>
-        <input type="hidden" name="_subject" value="【やさしい技能試験ドリル】導入のお問い合わせ">
-        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-        <p class="form-msg err" id="form-err" role="alert" hidden>送信できませんでした。時間をおいてもう一度お試しいただくか、お電話でご連絡ください。</p>
-        <div class="form-actions">
-          <button type="submit">この内容で送信する</button>
-          <span class="form-note">ご入力いただいた情報は、お問い合わせへの返信にのみ使います。</span>
-        </div>
-      </form>
-
-      <div class="thanks" id="form-thanks" tabindex="-1" hidden>
-        <h3>お問い合わせありがとうございます</h3>
-        <p>内容を確認して、数日以内にメールでご連絡します。しばらくお待ちください。</p>
+      <div class="form-card">
+        <h3>お問い合わせフォーム</h3>
+        <p>Zoomでのご説明のご希望、資料のご請求、ご質問など、ご希望の内容をお知らせください。1分ほどで入力できます。</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfIv6Yq_PzsmHuqDIPT0KAbsj9dND-f6zcYmdcrvhEj-OtsvA/viewform" class="btn btn-mustard btn-big" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 12h6M9 16h4"/></svg>フォームを開く</a>
+        <p class="form-note">Googleフォームが新しいタブで開きます。</p>
       </div>
     </div>
   </div>
@@ -466,22 +373,6 @@
     el.setAttribute('href', 'tel:' + el.getAttribute('data-tel-rev').split('').reverse().join(''));
   });
 
-  var form = document.getElementById('app-form');
-  if (!form || !window.fetch) return;
-  var err = document.getElementById('form-err');
-  var thanks = document.getElementById('form-thanks');
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; err.hidden = true;
-    fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}})
-      .then(function(r){
-        if (!r.ok) throw new Error('send failed');
-        form.hidden = true; thanks.hidden = false; thanks.focus();
-        if (window.gtag) gtag('event', 'generate_lead', {form:'app_intro'});
-      })
-      .catch(function(){ err.hidden = false; btn.disabled = false; });
-  });
 })();
 </script>
 </body>
