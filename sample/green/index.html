@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>協同組合アジア｜育成就労・特定技能の受入れを支える監理支援機関｜制作見本</title>
+<meta name="description" content="協同組合アジアは、育成就労制度に対応した監理支援機関です。外国人材の受入れから育成、特定技能への移行まで、中堅企業の現場に寄り添って支援します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#17513F;
+  --green-deep:#0D382B;
+  --green-soft:#DCE9E2;
+  --mist:#EFF4F0;
+  --ink:#1B2623;
+  --sub:#56645F;
+  --line:#D3DCD6;
+  --yamabuki:#E5A520;
+  --yamabuki-deep:#C98A06;
+  --white:#fff;
+  --gothic:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --wrap:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--gothic);color:var(--ink);background:var(--white);line-height:1.9;font-size:16px;letter-spacing:.03em}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,table{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--yamabuki);outline-offset:3px}
+.wrap{width:min(100% - 48px,var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:100;background:var(--white);padding:8px 16px}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo-name{font-family:var(--mincho);font-weight:700;font-size:21px;letter-spacing:.08em;line-height:1.2}
+.logo-sub{display:block;white-space:nowrap;font-family:var(--gothic);font-weight:500;font-size:11px;color:var(--sub);letter-spacing:.06em}
+.gnav ul{display:flex;align-items:center;gap:4px}
+.gnav a{display:block;white-space:nowrap;padding:10px 14px;text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+.gnav a:hover{color:var(--green)}
+.gnav a[aria-current="page"]{color:var(--green);border-bottom-color:var(--green)}
+.gnav .nav-cta{margin-left:12px;background:var(--green);color:var(--white);border-radius:4px;padding:10px 20px;border-bottom:0}
+.gnav .nav-cta:hover{background:var(--green-deep);color:var(--white)}
+.gnav .nav-cta[aria-current="page"]{color:var(--white)}
+.head-tel{font-weight:700;font-size:20px;letter-spacing:.04em;line-height:1.2;text-align:right;white-space:nowrap}
+.head-tel small{display:block;font-weight:400;font-size:11px;color:var(--sub)}
+.menu-btn{display:none;width:48px;height:48px;border:1px solid var(--line);background:var(--white);border-radius:4px;cursor:pointer;padding:0;position:relative}
+.menu-btn span,.menu-btn::before,.menu-btn::after{content:"";position:absolute;left:13px;right:13px;height:2px;background:var(--ink)}
+.menu-btn::before{top:16px}.menu-btn span{top:23px}.menu-btn::after{top:30px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:12px 32px;border-radius:4px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;letter-spacing:.05em}
+.btn-main{background:var(--yamabuki);color:var(--ink)}
+.btn-main:hover{background:var(--yamabuki-deep)}
+.btn-line{border-color:var(--white);color:var(--white)}
+.btn-line:hover{background:var(--white);color:var(--green-deep)}
+.btn-green{background:var(--green);color:var(--white)}
+.btn-green:hover{background:var(--green-deep)}
+.text-link{font-weight:700;color:var(--green);text-underline-offset:5px}
+.text-link:hover{color:var(--green-deep)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:var(--white);background:linear-gradient(120deg,#0D382B 0%,#17513F 55%,#2F7A61 100%);overflow:hidden}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;animation:heroIn 1.6s ease-out both}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,40,30,.86) 0%,rgba(9,40,30,.62) 42%,rgba(9,40,30,.18) 100%)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;align-items:end;gap:48px;min-height:min(80vh,720px);padding-block:88px 120px}
+.hero-copy{font-family:var(--mincho);font-weight:700;writing-mode:vertical-rl;font-size:clamp(40px,5.2vw,68px);line-height:1.55;letter-spacing:.14em;white-space:nowrap;order:2;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-copy span{display:block}
+.hero-copy span + span{padding-top:1.4em}
+.hero-text{max-width:520px;order:1}
+.hero-text p{font-size:17px;line-height:2;font-weight:500;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.hero-news{position:absolute;z-index:3;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);color:var(--ink)}
+.hero-news a{display:flex;align-items:center;gap:20px;padding:16px 0;text-decoration:none;font-size:15px}
+.hero-news a:hover .hn-title{text-decoration:underline}
+.hn-label{font-weight:700;color:var(--green);flex:none}
+.hn-date{color:var(--sub);flex:none;font-feature-settings:"tnum"}
+.hn-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes heroIn{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- sections ---------- */
+.sec{padding-block:104px}
+.sec-mist{background:var(--mist)}
+.sec-green{background:var(--green-deep);color:var(--white)}
+.sec-head{margin-bottom:56px;max-width:720px}
+.sec-head h2{font-family:var(--mincho);font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.5;letter-spacing:.08em}
+.sec-head h2::after{content:"";display:block;width:48px;height:3px;background:var(--yamabuki);margin-top:20px}
+.sec-head p{margin-top:24px;color:var(--sub)}
+.sec-green .sec-head p{color:#C9DAD2}
+.sec-foot{margin-top:48px}
+
+/* intro: 制度 */
+.intro{display:grid;grid-template-columns:5fr 6fr;gap:72px;align-items:center}
+.intro h2{font-family:var(--mincho);font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1.6;letter-spacing:.08em}
+.intro p{margin-top:24px}
+.intro .text-link{display:inline-block;margin-top:28px}
+
+/* career path */
+.path{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:6px}
+.path-step{background:var(--green-soft);padding:24px 20px;border-top:4px solid var(--green);display:flex;flex-direction:column;justify-content:flex-start}
+.path-step:nth-child(1){min-height:170px}
+.path-step:nth-child(2){min-height:240px;background:#C4DACF}
+.path-step:nth-child(3){min-height:310px;background:var(--green);color:var(--white);border-top-color:var(--yamabuki)}
+.path-name{font-family:var(--mincho);font-weight:700;font-size:22px;line-height:1.4}
+.path-term{font-weight:700;font-size:15px;margin-top:6px}
+.path-note{font-size:13.5px;line-height:1.7;margin-top:12px}
+.path-cap{font-size:13px;color:var(--sub);margin-top:14px}
+
+/* strengths */
+.strengths{border-top:1px solid var(--line)}
+.strength{display:grid;grid-template-columns:72px 5fr 7fr;gap:32px;align-items:start;padding:40px 0;border-bottom:1px solid var(--line)}
+.strength svg{width:56px;height:56px}
+.strength h3{font-size:22px;font-weight:700;line-height:1.6}
+.strength p{color:var(--sub)}
+
+/* services */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.service{background:var(--white);display:flex;flex-direction:column}
+.service-pic{aspect-ratio:3/2;background:linear-gradient(135deg,#2F7A61,#17513F);position:relative;overflow:hidden}
+.service-pic img{width:100%;height:100%;object-fit:cover}
+.service-body{padding:28px 28px 32px;flex:1;display:flex;flex-direction:column}
+.service h3{font-size:20px;font-weight:700;line-height:1.5}
+.service p{margin-top:12px;color:var(--sub);font-size:15px;flex:1}
+.service .text-link{margin-top:20px;font-size:15px}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.case{padding:36px 32px;border-right:1px solid var(--line)}
+.case:last-child{border-right:0}
+.case-tag{display:inline-block;background:var(--green-soft);color:var(--green-deep);font-weight:700;font-size:13px;padding:2px 12px;border-radius:2px}
+.case h3{font-size:19px;font-weight:700;line-height:1.65;margin-top:16px}
+.case p{font-size:15px;color:var(--sub);margin-top:12px}
+.case dl{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.case dt{color:var(--sub)}
+.case dd{font-weight:500}
+
+/* news */
+.news-grid{display:grid;grid-template-columns:4fr 8fr;gap:64px}
+.news-list{border-top:1px solid var(--line)}
+.news-list a{display:grid;grid-template-columns:104px 96px 1fr;gap:16px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.news-list a:hover .n-title{color:var(--green);text-decoration:underline}
+.n-date{color:var(--sub);font-size:14px;font-feature-settings:"tnum"}
+.n-cat{font-size:12.5px;font-weight:700;text-align:center;border:1px solid var(--green);color:var(--green);border-radius:2px;line-height:1.8}
+.n-cat.report{background:var(--green);color:var(--white)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;border-top:1px solid var(--line)}
+.tbl th,.tbl td{padding:20px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15.5px}
+.tbl th{width:11em;font-weight:700;background:var(--mist);white-space:nowrap}
+.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.about-pic{aspect-ratio:4/3;background:linear-gradient(135deg,#2F7A61,#0D382B);overflow:hidden}
+.about-pic img{width:100%;height:100%;object-fit:cover}
+
+.compare{width:100%;border-collapse:collapse;background:var(--white)}
+.compare th,.compare td{padding:18px 20px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:15.5px;line-height:1.8}
+.compare thead th{background:var(--mist);font-weight:700;text-align:center}
+.compare thead th.now{background:var(--green);color:var(--white)}
+.compare tbody th{width:9.5em;background:var(--mist);font-weight:700}
+.compare td.now{background:#F5FAF7;font-weight:500}
+.tbl-scroll{overflow-x:auto}
+
+/* CTA */
+.cta{background:var(--green);color:var(--white);padding-block:80px}
+.cta-in{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
+.cta h2{font-family:var(--mincho);font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1.6;letter-spacing:.08em}
+.cta p{margin-top:12px;color:#D6E5DE}
+.cta-act{display:flex;flex-direction:column;gap:16px;align-items:stretch;min-width:300px}
+.cta-tel{text-align:center;font-weight:700;font-size:30px;line-height:1.3;letter-spacing:.04em;text-decoration:none;display:block}
+.cta-tel small{display:block;font-weight:400;font-size:13px;color:#D6E5DE}
+
+/* ---------- lower pages ---------- */
+.page-head{background:var(--green-deep);color:var(--white);padding-block:72px 64px;position:relative;overflow:hidden}
+.page-head::after{content:"";position:absolute;right:-80px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.05)}
+.page-head h1{font-family:var(--mincho);font-weight:700;font-size:clamp(30px,4vw,44px);letter-spacing:.1em;line-height:1.5}
+.page-head p{margin-top:12px;color:#C9DAD2;max-width:640px}
+.crumb{font-size:13px;color:#C9DAD2;margin-bottom:20px}
+.crumb a{color:inherit}
+.block{padding-block:80px}
+.block + .block{border-top:1px solid var(--line)}
+.block h2{font-family:var(--mincho);font-weight:700;font-size:clamp(24px,2.8vw,32px);line-height:1.6;letter-spacing:.06em;margin-bottom:28px;padding-left:18px;border-left:4px solid var(--green)}
+.block h3{font-size:19px;font-weight:700;line-height:1.6;margin:32px 0 8px}
+.prose{max-width:760px}
+.prose p + p{margin-top:1em}
+.lead{font-size:18px;font-weight:500;line-height:2.1}
+.note{font-size:13.5px;color:var(--sub);margin-top:16px;line-height:1.8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.fields{display:flex;flex-wrap:wrap;gap:10px}
+.fields li{border:1px solid var(--line);background:var(--white);padding:6px 16px;border-radius:999px;font-size:15px;font-weight:500}
+.goals{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);background:var(--white)}
+.goal{padding:28px 24px;border-right:1px solid var(--line)}
+.goal:last-child{border-right:0}
+.goal h3{margin:0 0 12px;font-size:17px;color:var(--green)}
+.goal dl{font-size:15px}
+.goal dt{font-weight:700;margin-top:10px}
+.goal dd{color:var(--sub);line-height:1.75}
+.checks li{position:relative;padding:14px 0 14px 36px;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:4px;top:22px;width:16px;height:9px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.flow{counter-reset:flow;max-width:820px}
+.flow li{counter-increment:flow;position:relative;padding:0 0 36px 76px}
+.flow li::before{content:counter(flow);position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;background:var(--green);color:var(--white);font-weight:700;font-size:19px;display:grid;place-items:center}
+.flow li::after{content:"";position:absolute;left:23px;top:52px;bottom:4px;width:2px;background:var(--green-soft)}
+.flow li:last-child{padding-bottom:0}
+.flow li:last-child::after{display:none}
+.flow h3{margin:0;padding-top:8px;font-size:19px}
+.flow p{color:var(--sub);margin-top:4px}
+.svc-row{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start;padding:48px 0;border-bottom:1px solid var(--line)}
+.svc-row:first-of-type{padding-top:0}
+.svc-row h3{margin:0;font-family:var(--mincho);font-size:24px}
+.svc-row .svc-sub{color:var(--green);font-weight:700;font-size:14px;margin-top:6px}
+.greeting{display:grid;grid-template-columns:7fr 4fr;gap:56px;align-items:start}
+.sign{margin-top:28px;text-align:right;font-family:var(--mincho);font-weight:700;font-size:20px}
+.sign small{display:block;font-family:var(--gothic);font-weight:400;font-size:13px;color:var(--sub)}
+.history{border-top:1px solid var(--line)}
+.history div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.history dt{font-weight:700;color:var(--green)}
+.map{aspect-ratio:16/7;background:var(--mist);border:1px solid var(--line);display:grid;place-items:center;color:var(--sub);font-size:14px}
+
+/* form */
+.form{max-width:760px}
+.field{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:13em 1fr;gap:16px;align-items:start}
+.field label,.field .lbl{font-weight:700;padding-top:10px}
+.req{display:inline-block;margin-left:8px;background:var(--green);color:var(--white);font-size:11.5px;padding:0 8px;border-radius:2px;font-weight:700;vertical-align:2px}
+.field input,.field select,.field textarea{width:100%;font:inherit;padding:12px 14px;border:1px solid #A9B7B0;border-radius:4px;background:var(--white);color:var(--ink)}
+.field textarea{min-height:160px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--yamabuki);outline-offset:1px;border-color:var(--green)}
+.form-act{margin-top:40px;text-align:center}
+.form-msg{margin-top:24px;padding:20px 24px;background:var(--green-soft);border-left:4px solid var(--green);font-weight:500}
+.contact-tel{background:var(--mist);padding:32px;margin-bottom:48px;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center;max-width:760px}
+.contact-tel strong{font-size:32px;letter-spacing:.04em;line-height:1.3}
+
+/* ---------- footer ---------- */
+.site-foot{background:#0A2B21;color:#C9DAD2;padding-block:64px 32px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.foot-name{font-family:var(--mincho);font-weight:700;font-size:22px;color:var(--white);letter-spacing:.08em}
+.foot-grid address{font-style:normal;margin-top:16px;line-height:2}
+.foot-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 32px;align-content:start}
+.foot-nav a{text-decoration:none;display:block;padding:6px 0}
+.foot-nav a:hover{color:var(--white);text-decoration:underline}
+.foot-bottom{margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:12.5px}
+.sample-note{color:#9DB5AA}
+
+/* reports / gallery / faq / values */
+.ph{background:linear-gradient(135deg,#CFE2D8,#A9CBBB);color:#2B4A3E;display:grid;place-items:center;text-align:center;font-size:13.5px;font-weight:500;padding:12px;line-height:1.6}
+.reports{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 32px}
+.report a{text-decoration:none;display:block}
+.report .ph{aspect-ratio:3/2}
+.report-meta{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--sub)}
+.report-meta span{background:var(--green);color:var(--white);font-weight:700;font-size:12.5px;padding:0 10px;border-radius:2px;line-height:1.8}
+.report h3{font-size:17.5px;font-weight:700;line-height:1.7;margin-top:8px}
+.report a:hover h3{color:var(--green);text-decoration:underline}
+.report p{font-size:14.5px;color:var(--sub);margin-top:6px}
+.gallery-head{margin:88px 0 32px;border:1px solid var(--line);border-bottom:0;padding:0 24px 8px;text-align:center}
+.gallery-head span{display:inline-block;background:var(--white);padding:0 20px;transform:translateY(-55%);font-weight:700;color:var(--green)}
+.gallery-head h3{font-family:var(--mincho);font-weight:700;font-size:clamp(20px,2.4vw,26px);line-height:1.6;letter-spacing:.06em;margin-top:-8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px}
+.gallery .ph{aspect-ratio:1/1}
+.gallery figcaption{font-size:14px;text-align:center;margin-top:10px;font-weight:500}
+.faq{max-width:860px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:22px 48px 22px 44px;position:relative;font-weight:700;font-size:17px;line-height:1.7}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:4px;top:19px;font-family:var(--mincho);font-size:22px;color:var(--green)}
+.faq summary::after{content:"";position:absolute;right:12px;top:30px;width:10px;height:10px;border-right:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:34px}
+.faq details p{padding:0 16px 24px 44px;color:var(--sub)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.value svg{width:72px;height:72px}
+.value h3{margin:16px 0 8px;font-size:19px}
+.value p{color:var(--sub);font-size:15.5px}
+.news-list a{background:transparent}
+@media (max-width:860px){
+  .reports{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr;gap:32px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery-head{margin-top:64px}
+  .faq summary{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+.view[hidden]{display:none}
+.sample-bar{background:#0A2B21;color:#E9F1ED;text-align:center;font-size:12px;padding:8px 16px;line-height:1.6}.sample-bar a{color:#E5A520}
+
+/* ---------- responsive ---------- */
+@media (max-width:1280px){
+  .head-tel{display:none}
+}
+@media (max-width:1040px){
+  .logo-sub{display:none}
+  .gnav a{padding:10px 10px;font-size:14.5px}
+}
+@media (max-width:860px){
+  body{font-size:15.5px}
+  .head-in{height:64px}
+  .logo-name{font-size:18px}
+  .menu-btn{display:block}
+  .gnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid var(--line);padding:8px 24px 24px}
+  .gnav.open{display:block}
+  .gnav ul{flex-direction:column;align-items:stretch;gap:0}
+  .gnav a{padding:16px 4px;border-bottom:1px solid var(--line);font-size:16px}
+  .gnav .nav-cta{margin:20px 0 0;text-align:center;padding:16px}
+  .sec{padding-block:72px}
+  .sec-head{margin-bottom:40px}
+  .hero-in{grid-template-columns:1fr;min-height:0;padding-block:64px 128px;gap:28px}
+  .hero-copy{writing-mode:horizontal-tb;white-space:normal;order:1;font-size:clamp(34px,9vw,48px);letter-spacing:.08em;line-height:1.5}
+  .hero-copy span + span{padding-top:0}
+  .hero-text{order:2}
+  .hero-text p{font-size:15.5px}
+  .hero::after{background:linear-gradient(180deg,rgba(9,40,30,.7) 0%,rgba(9,40,30,.82) 100%)}
+  .hero-btns .btn{flex:1 1 100%}
+  .hero-news a{gap:12px;font-size:14px}
+  .hn-label{display:none}
+  .intro,.news-grid,.about-grid,.two,.greeting,.svc-row,.foot-grid{grid-template-columns:1fr;gap:40px}
+  .path{grid-template-columns:1fr;gap:6px}
+  .path-step:nth-child(n){min-height:0}
+  .strength{grid-template-columns:56px 1fr;gap:8px 20px;padding:32px 0}
+  .strength svg{width:48px;height:48px}
+  .strength p{grid-column:2}
+  .strength h3{font-size:19px}
+  .services{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr}
+  .case{border-right:0;border-bottom:1px solid var(--line)}
+  .case:last-child{border-bottom:0}
+  .news-list a{grid-template-columns:auto auto 1fr;gap:4px 12px}
+  .n-cat{padding:0 10px}
+  .n-title{grid-column:1/-1}
+  .cta-in{grid-template-columns:1fr;gap:32px}
+  .cta-act{min-width:0}
+  .tbl th{width:7.5em;white-space:normal}
+  .tbl th,.tbl td{padding:16px 12px}
+  .compare{min-width:640px}
+  .goals{grid-template-columns:1fr}
+  .goal{border-right:0;border-bottom:1px solid var(--line)}
+  .goal:last-child{border-bottom:0}
+  .block{padding-block:56px}
+  .page-head{padding-block:48px 44px}
+  .field{grid-template-columns:1fr;gap:8px;padding:20px 0}
+  .field label,.field .lbl{padding-top:0}
+  .history div{grid-template-columns:1fr;gap:0}
+  .foot-nav{grid-template-columns:repeat(2,1fr)}
+  .flow li{padding-left:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero-photo{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="sample-bar">これは監理団体向けウェブサイトの制作見本です（掲載の団体・人物・番号はすべて架空です）　<a href="/sample/">見本一覧</a>／<a href="/">アジアタガログ語通訳</a></div>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="#home" aria-label="協同組合アジア トップページ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="20" r="11" fill="none" stroke="#17513F" stroke-width="4"/><circle cx="25" cy="20" r="11" fill="none" stroke="#E5A520" stroke-width="4"/><path d="M20 10.2a11 11 0 0 1 0 19.6" fill="none" stroke="#17513F" stroke-width="4"/></svg>
+      <span class="logo-name">協同組合アジア<span class="logo-sub">育成就労 監理支援機関／特定技能 登録支援機関</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="gnav" aria-label="メニューを開く"><span></span></button>
+    <nav class="gnav" id="gnav" aria-label="メインメニュー">
+      <ul>
+        <li><a href="#seido" data-nav="seido">育成就労制度</a></li>
+        <li><a href="#jigyo" data-nav="jigyo">事業内容</a></li>
+        <li><a href="#nagare" data-nav="nagare">受入れの流れ</a></li>
+        <li><a href="#katsudo" data-nav="katsudo">活動報告</a></li>
+        <li><a href="#kumiai" data-nav="kumiai">組合概要</a></li>
+        <li><a class="nav-cta" href="#toiawase" data-nav="toiawase">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <div class="head-tel">03-0000-0000<small>平日 9:00〜17:30</small></div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= トップ ================= -->
+<div class="view" data-view="home">
+
+  <section class="hero">
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=70" alt="" onerror="this.remove()">
+    <div class="wrap hero-in">
+      <h1 class="hero-copy"><span>人を育て、</span><span>現場を支える。</span></h1>
+      <div class="hero-text">
+        <p>協同組合アジアは、育成就労制度に対応した監理支援機関です。受入れの準備から3年間の育成、特定技能への移行まで、同じ担当者が企業と外国人材の間に立って支えます。</p>
+        <div class="hero-btns">
+          <a class="btn btn-main" href="#toiawase">受入れについて相談する</a>
+          <a class="btn btn-line" href="#seido">育成就労制度を知る</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-news">
+      <div class="wrap">
+        <a href="#oshirase"><span class="hn-label">お知らせ</span><span class="hn-date">2027.05.12</span><span class="hn-title">2027年度 第1回「育成就労 受入れ企業向け説明会」を6月18日に開催します</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap intro">
+      <div>
+        <h2>技能実習から、<br>育成就労へ。</h2>
+        <p>2027年4月、技能実習制度に代わって育成就労制度が始まりました。目的は「人材の育成と確保」。3年間の就労を通じて特定技能1号の水準まで育て、その先も日本で長く働ける道すじが整えられています。</p>
+        <p>当組合は監理支援機関として許可を受け、新しい制度のもとで受入れ企業の皆さまを支援しています。</p>
+        <a class="text-link" href="#seido">育成就労制度の概要を見る</a>
+      </div>
+      <div>
+        <div class="path" role="img" aria-label="育成就労3年、特定技能1号5年、特定技能2号は在留期間の上限なし、と段階的に進むキャリアパスの図">
+          <div class="path-step"><div class="path-name">育成就労</div><div class="path-term">原則3年</div><div class="path-note">働きながら技能と日本語を身につける</div></div>
+          <div class="path-step"><div class="path-name">特定技能1号</div><div class="path-term">通算5年まで</div><div class="path-note">試験に合格して移行。即戦力として活躍</div></div>
+          <div class="path-step"><div class="path-name">特定技能2号</div><div class="path-term">更新の上限なし</div><div class="path-note">熟練した技能で現場の中核へ。家族の帯同も可能</div></div>
+        </div>
+        <p class="path-cap">育成就労から特定技能へ。段階的に長く働けるしくみです。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-mist">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>協同組合アジアが選ばれる理由</h2>
+        <p>設立から19年、製造業・介護・食品分野を中心に中堅企業の受入れを支えてきました。</p>
+      </div>
+      <div class="strengths">
+        <div class="strength">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="10" width="40" height="36" rx="3" fill="none" stroke="#17513F" stroke-width="3"/><path d="M16 22h24M16 30h24M16 38h14" stroke="#17513F" stroke-width="3"/><circle cx="43" cy="41" r="9" fill="#E5A520"/><path d="M39 41l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+          <h3>制度改正に、先回りして対応</h3>
+          <p>育成就労計画の作成から認定申請、外国人育成就労機構への届出まで、専任の職員が書類を整えます。法令や運用要領が変わるたびに、要点をまとめて組合員企業へお知らせしています。</p>
+        </div>
+        <div class="strength">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 14h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7H8z" fill="none" stroke="#17513F" stroke-width="3" stroke-linejoin="round"/><path d="M44 24h4v18h-4v6l-7-6H26" fill="none" stroke="#E5A520" stroke-width="3" stroke-linejoin="round"/></svg>
+          <h3>母国語で話せる職員が常勤</h3>
+          <p>フィリピン、ベトナム、インドネシア、ミャンマー出身の職員が在籍しています。仕事の悩みも生活の困りごとも母国語で聞き取り、企業の担当者へ正確にお伝えします。</p>
+        </div>
+        <div class="strength">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M10 44V20l18-10 18 10v24" fill="none" stroke="#17513F" stroke-width="3" stroke-linejoin="round"/><path d="M22 44V30h12v14" fill="none" stroke="#17513F" stroke-width="3"/><circle cx="28" cy="21" r="3" fill="#E5A520"/></svg>
+          <h3>現場に足を運ぶ訪問支援</h3>
+          <p>担当者が定期的に事業所を訪ね、就労状況と生活環境を確認します。書類の確認だけで終わらせず、現場の責任者と外国人材の双方から話を聞くことを大切にしています。</p>
+        </div>
+        <div class="strength">
+          <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M8 44h10V32H8zM23 44h10V22H23zM38 44h10V12H38z" fill="none" stroke="#17513F" stroke-width="3" stroke-linejoin="round"/><path d="M8 20l14-8 8 4 12-8" fill="none" stroke="#E5A520" stroke-width="3"/></svg>
+          <h3>特定技能への移行まで一貫支援</h3>
+          <p>当組合は登録支援機関でもあります。育成就労の3年間で試験合格を後押しし、特定技能1号へ移行した後の支援も同じ担当者が引き継ぎます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>事業内容</h2>
+        <p>受入れの入口から、定着、次の在留資格への移行まで。三つの事業で企業と外国人材を支えます。</p>
+      </div>
+      <div class="services">
+        <article class="service sec-mist">
+          <div class="service-pic"><img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <h3>育成就労 監理支援事業</h3>
+            <p>求人の取次ぎ、育成就労計画の作成指導、入国後講習、定期的な監査と訪問指導を行います。</p>
+            <a class="text-link" href="#jigyo">監理支援事業の詳細</a>
+          </div>
+        </article>
+        <article class="service sec-mist">
+          <div class="service-pic"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <h3>特定技能 登録支援事業</h3>
+            <p>支援計画の作成と実施、定期面談、各種届出を受入れ企業に代わって行います。</p>
+            <a class="text-link" href="#jigyo">登録支援事業の詳細</a>
+          </div>
+        </article>
+        <article class="service sec-mist">
+          <div class="service-pic"><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=70" alt="" loading="lazy" onerror="this.remove()"></div>
+          <div class="service-body">
+            <h3>日本語教育・生活支援</h3>
+            <p>試験合格に向けたオンライン日本語講座と、住居・行政手続き・通院などの生活面の支援を行います。</p>
+            <a class="text-link" href="#jigyo">教育・生活支援の詳細</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-mist" id="jirei">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>導入事例</h2>
+        <p>組合員企業の受入れの様子をご紹介します。</p>
+      </div>
+      <div class="cases" style="background:#fff">
+        <article class="case">
+          <span class="case-tag">工業製品製造業</span>
+          <h3>技能実習からの切り替えを、計画づくりから伴走</h3>
+          <p>初めての育成就労計画に不安があったA社。業務区分の整理から一緒に進め、施行初年度に4名を受け入れました。</p>
+          <dl><dt>企業</dt><dd>金属加工業 A社（愛知県）</dd><dt>従業員</dt><dd>120名</dd><dt>受入れ</dt><dd>フィリピン 4名</dd></dl>
+        </article>
+        <article class="case">
+          <span class="case-tag">介護</span>
+          <h3>日本語講座の活用で、1年目試験に全員が合格</h3>
+          <p>夜勤シフトに合わせて受講できるオンライン講座を導入。利用者との会話が増え、現場の雰囲気も明るくなりました。</p>
+          <dl><dt>企業</dt><dd>社会福祉法人 B会（埼玉県）</dd><dt>従業員</dt><dd>210名</dd><dt>受入れ</dt><dd>インドネシア 6名</dd></dl>
+        </article>
+        <article class="case">
+          <span class="case-tag">飲食料品製造業</span>
+          <h3>育成就労から特定技能へ。定着率が大きく改善</h3>
+          <p>評価と昇給のしくみを当組合と見直し、3年後も働き続けたいと答える人が増えました。現在は2名がラインリーダーです。</p>
+          <dl><dt>企業</dt><dd>食品製造業 C社（千葉県）</dd><dt>従業員</dt><dd>85名</dd><dt>受入れ</dt><dd>ベトナム 9名</dd></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="katsudo-top">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>活動報告</h2>
+        <p>講習や日本語教室、交流行事の様子を、職員がお伝えします。</p>
+      </div>
+      <div class="reports">
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：入国後講習の教室">［写真］入国後講習の教室</div>
+          <div class="report-meta"><span>入国後講習</span><time datetime="2027-04-26">2027.04.26</time></div>
+          <h3>育成就労 第1期生の入国後講習が始まりました</h3>
+        </a></article>
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：スピーチ発表会">［写真］スピーチ発表会</div>
+          <div class="report-meta"><span>日本語教育</span><time datetime="2027-03-15">2027.03.15</time></div>
+          <h3>春の日本語スピーチ発表会を開催しました</h3>
+        </a></article>
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：特定技能へ移行した先輩">［写真］特定技能へ移行した先輩</div>
+          <div class="report-meta"><span>インタビュー</span><time datetime="2027-02-08">2027.02.08</time></div>
+          <h3>特定技能へ移行した先輩に、3年間の歩みを聞きました</h3>
+        </a></article>
+      </div>
+      <p class="sec-foot"><a class="text-link" href="#katsudo">活動報告をすべて見る</a></p>
+      <div class="gallery-head"><span>現場で活躍する仲間たち</span><h3>それぞれの職場で、技能と日本語を身につけています</h3></div>
+      <div class="gallery">
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：工業製品製造業">［写真］工業製品製造業</div><figcaption>工業製品製造業</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：建設">［写真］建設</div><figcaption>建設</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：休日の交流会">［写真］休日の交流会</div><figcaption>休日の交流会</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：自動車整備">［写真］自動車整備</div><figcaption>自動車整備</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：飲食料品製造業">［写真］飲食料品製造業</div><figcaption>飲食料品製造業</figcaption></figure>
+      </div>
+      <p class="note">ご本人と受入れ企業さまの同意を得て掲載しています。</p>
+    </div>
+  </section>
+
+  <section class="sec sec-mist" id="oshirase">
+    <div class="wrap news-grid">
+      <div class="sec-head" style="margin-bottom:0">
+        <h2>お知らせ</h2>
+        <p>説明会のご案内や、制度に関する情報をお届けします。</p>
+      </div>
+      <div class="news-list">
+        <a href="#oshirase"><time class="n-date" datetime="2027-05-12">2027.05.12</time><span class="n-cat">お知らせ</span><span class="n-title">2027年度 第1回「育成就労 受入れ企業向け説明会」を6月18日に開催します</span></a>
+        <a href="#oshirase"><time class="n-date" datetime="2027-04-26">2027.04.26</time><span class="n-cat">お知らせ</span><span class="n-title">ゴールデンウィーク期間中の緊急連絡先について</span></a>
+        <a href="#oshirase"><time class="n-date" datetime="2027-04-01">2027.04.01</time><span class="n-cat">お知らせ</span><span class="n-title">監理支援機関として事業を開始しました</span></a>
+        <a href="#oshirase"><time class="n-date" datetime="2027-03-15">2027.03.15</time><span class="n-cat">お知らせ</span><span class="n-title">2027年度 オンライン日本語講座の受講申込みを受け付けています</span></a>
+        <a href="#oshirase"><time class="n-date" datetime="2027-02-20">2027.02.20</time><span class="n-cat">お知らせ</span><span class="n-title">技能実習を継続中の組合員企業さまへ：経過措置のご案内</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>よくあるご質問</h2>
+      </div>
+      <div class="faq">
+        <details><summary>初めての受入れですが、大丈夫でしょうか。</summary><p>はい。組合員企業の約4割は、当組合で初めて外国人材を受け入れた企業さまです。業務内容の整理から住居の準備、社内への説明まで、担当者が順を追ってご案内します。</p></details>
+        <details><summary>技能実習生が在籍しています。育成就労が始まって、どうなりますか。</summary><p>在籍中の技能実習生は、認定された技能実習計画の期間が終わるまで実習を続けられます。その後の進み方は個別の状況によって異なりますので、担当者が一緒に確認します。</p></details>
+        <details><summary>本人の希望で転籍されてしまうのが心配です。</summary><p>本人の意向による転籍には、就労期間や試験の合格などの要件があります。当組合では、評価や昇給のしくみづくり、日本語学習の支援など、長く働きたいと思える職場づくりをお手伝いしています。</p></details>
+        <details><summary>費用はどのくらいかかりますか。</summary><p>入国までにかかる費用と、配属後の毎月の監理支援費があります。受入れ人数や国によって変わりますので、ご相談の際に見積書をお出しします。</p></details>
+      </div>
+      <p class="sec-foot"><a class="text-link" href="#nagare">受入れの流れを見る</a></p>
+    </div>
+  </section>
+
+  <section class="sec sec-mist">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>組合概要</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-pic"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=70" alt="" loading="lazy" onerror="this.remove()"></div>
+        <div>
+          <table class="tbl" style="background:#fff">
+            <tr><th scope="row">名称</th><td>協同組合アジア</td></tr>
+            <tr><th scope="row">設立</th><td>2008年4月</td></tr>
+            <tr><th scope="row">代表理事</th><td>鈴木 愛蒔亜</td></tr>
+            <tr><th scope="row">所在地</th><td>〒100-0000 東京都千代田区〇〇1-2-3 アジアビル4階</td></tr>
+            <tr><th scope="row">組合員数</th><td>86社（2027年4月現在）</td></tr>
+          </table>
+          <p class="sec-foot" style="margin-top:28px"><a class="text-link" href="#kumiai">組合概要・沿革を見る</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= 育成就労制度 ================= -->
+<div class="view" data-view="seido" hidden>
+  <div class="page-head"><div class="wrap">
+    <p class="crumb"><a href="#home">トップ</a> ＞ 育成就労制度</p>
+    <h1>育成就労制度について</h1>
+    <p>受入れ企業の皆さまに知っていただきたい、制度の目的としくみをまとめました。</p>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <h2>育成就労制度とは</h2>
+    <div class="prose">
+      <p class="lead">育成就労制度は、人手不足の分野で働く外国人材を「育てて、確保する」ための制度です。2027年4月1日、技能実習制度に代わって始まりました。</p>
+      <p>受入れ企業（育成就労実施者）は、外国人材ごとに3年間の育成就労計画を作成し、外国人育成就労機構の認定を受けます。外国人材は働きながら技能と日本語を学び、3年後に特定技能1号の水準に達することを目指します。</p>
+      <p>当組合のような監理支援機関は、主務大臣の許可を受け、計画どおりに育成就労が行われているかを確認し、企業と外国人材の双方を支援します。</p>
+    </div>
+  </div></section>
+
+  <section class="block sec-mist"><div class="wrap">
+    <h2>技能実習制度との主な違い</h2>
+    <div class="tbl-scroll">
+      <table class="compare">
+        <thead><tr><th scope="col"></th><th scope="col">技能実習制度（従来）</th><th scope="col" class="now">育成就労制度</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">制度の目的</th><td>技能移転による国際貢献</td><td class="now">人手不足分野における人材の育成と確保</td></tr>
+          <tr><th scope="row">在留期間</th><td>1号・2号・3号をあわせて最長5年</td><td class="now">原則3年（号の区分はありません）</td></tr>
+          <tr><th scope="row">目標</th><td>母国へ技能を持ち帰ること</td><td class="now">特定技能1号の水準の技能と日本語能力</td></tr>
+          <tr><th scope="row">受入れの対象</th><td>職種・作業</td><td class="now">育成就労産業分野・業務区分（特定技能と原則一致）</td></tr>
+          <tr><th scope="row">転籍</th><td>原則不可（やむを得ない事情を除く）</td><td class="now">やむを得ない事情に加え、一定の要件のもと本人の意向でも可能</td></tr>
+          <tr><th scope="row">日本語能力</th><td>入国時の要件は原則なし</td><td class="now">就労開始前にA1相当、修了までにA2相当</td></tr>
+          <tr><th scope="row">支援を行う機関</th><td>監理団体</td><td class="now">監理支援機関（外部監査人の設置が必須）</td></tr>
+          <tr><th scope="row">運営機関</th><td>外国人技能実習機構</td><td class="now">外国人育成就労機構</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap two">
+    <div>
+      <h2>特定技能へつながるキャリアパス</h2>
+      <div class="prose">
+        <p>育成就労の3年間を終えるまでに、技能と日本語の試験に合格すると、特定技能1号へ移行できます。さらに熟練した技能を身につければ、在留期間の更新に上限のない特定技能2号への道も開かれます。</p>
+        <p>企業にとっては、3年で帰国することを前提にせず、長く働く人材として育てられることが大きな変化です。</p>
+      </div>
+    </div>
+    <div>
+      <div class="path" role="img" aria-label="育成就労3年、特定技能1号5年、特定技能2号は上限なし、と進む図">
+        <div class="path-step"><div class="path-name">育成就労</div><div class="path-term">原則3年</div><div class="path-note">技能検定3級等とA2相当の日本語試験に合格</div></div>
+        <div class="path-step"><div class="path-name">特定技能1号</div><div class="path-term">通算5年まで</div><div class="path-note">即戦力として就労。登録支援機関が支援</div></div>
+        <div class="path-step"><div class="path-name">特定技能2号</div><div class="path-term">更新の上限なし</div><div class="path-note">熟練した技能。家族の帯同が可能</div></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block sec-mist"><div class="wrap">
+    <h2>3年間の育成目標</h2>
+    <div class="goals">
+      <div class="goal"><h3>就労を始めるまで</h3><dl><dt>日本語</dt><dd>A1相当（日本語能力試験N5など）の試験に合格、または相当する講習を受講</dd></dl></div>
+      <div class="goal"><h3>1年目の試験</h3><dl><dt>技能</dt><dd>技能検定基礎級など</dd><dt>日本語</dt><dd>A1相当の試験</dd></dl></div>
+      <div class="goal"><h3>育成就労を終えるまで</h3><dl><dt>技能</dt><dd>技能検定3級、特定技能1号評価試験など</dd><dt>日本語</dt><dd>A2相当（日本語能力試験N4など）の試験</dd></dl></div>
+    </div>
+    <p class="note">日本語能力の水準は、分野によってより高く設定されている場合があります。受入れ企業には、1年目と3年目の試験を受験させる義務があります。</p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>受入れの対象となる分野</h2>
+    <p class="prose" style="margin-bottom:28px">育成就労産業分野として、次の17分野が定められています。</p>
+    <ul class="fields">
+      <li>介護</li><li>ビルクリーニング</li><li>リネンサプライ</li><li>工業製品製造業</li><li>建設</li><li>造船・舶用工業</li><li>自動車整備</li><li>宿泊</li><li>鉄道</li><li>物流倉庫</li><li>農業</li><li>漁業</li><li>飲食料品製造業</li><li>外食業</li><li>林業</li><li>木材産業</li><li>資源循環</li>
+    </ul>
+    <p class="note">特定技能の対象分野のうち、自動車運送業と航空は育成就労の対象外です。</p>
+  </div></section>
+
+  <section class="block sec-mist"><div class="wrap two">
+    <div>
+      <h2>本人の意向による転籍</h2>
+      <div class="prose">
+        <p>育成就労では、次の要件をすべて満たす場合に、本人の希望による転籍が認められます。</p>
+      </div>
+      <ul class="checks" style="margin-top:16px">
+        <li>転籍先でも同じ業務区分で働くこと</li>
+        <li>同じ受入れ企業での就労期間が、分野ごとに定められた期間（1年以上2年以下）を超えていること</li>
+        <li>技能検定基礎級などと、分野ごとに定められた日本語試験に合格していること</li>
+        <li>転籍先の企業が、適正な受入れのための要件を満たしていること</li>
+      </ul>
+    </div>
+    <div>
+      <h2>受入れ企業に求められること</h2>
+      <ul class="checks">
+        <li>外国人材ごとに育成就労計画を作成し、認定を受ける</li>
+        <li>必須業務を、業務全体の3分の1以上の時間で行わせる</li>
+        <li>日本人と同等以上の報酬を支払い、労働関係法令を守る</li>
+        <li>日本語を学ぶ機会を設け、試験の受験を支援する</li>
+        <li>育成就労責任者、指導員、生活相談員を選任する</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>技能実習を継続している企業さまへ</h2>
+    <div class="prose">
+      <p>制度の開始時点で技能実習を行っていた実習生は、経過措置により、認定された技能実習計画の期間に応じて引き続き実習を続けられます。次の段階への移行や、育成就労・特定技能への切り替えについては、個別の状況によって取扱いが異なりますので、担当者までご相談ください。</p>
+    </div>
+    <p class="note">このページは、出入国在留管理庁および厚生労働省の公表資料をもとに作成しています。最新の内容は各省庁の公表資料をご確認ください。</p>
+    <p style="margin-top:36px"><a class="btn btn-green" href="#toiawase">制度について相談する</a></p>
+  </div></section>
+</div>
+
+<!-- ================= 事業内容 ================= -->
+<div class="view" data-view="jigyo" hidden>
+  <div class="page-head"><div class="wrap">
+    <p class="crumb"><a href="#home">トップ</a> ＞ 事業内容</p>
+    <h1>事業内容</h1>
+    <p>受入れの準備から定着、特定技能への移行まで、一つの窓口で支援します。</p>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <div class="svc-row">
+      <div><h3>育成就労 監理支援事業</h3><p class="svc-sub">監理支援機関として</p></div>
+      <div>
+        <p>送出機関と連携した求人の取次ぎから、育成就労計画の作成指導、入国後講習、配属後の監査と訪問指導までを行います。</p>
+        <ul class="checks" style="margin-top:12px">
+          <li>現地での面接手配と通訳の同行</li>
+          <li>育成就労計画の作成指導と認定申請の支援</li>
+          <li>入国後講習（日本語、生活一般、法的保護）</li>
+          <li>定期的な監査と訪問指導、母国語での相談対応</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-row">
+      <div><h3>特定技能 登録支援事業</h3><p class="svc-sub">登録支援機関として</p></div>
+      <div>
+        <p>特定技能1号の外国人材に対する支援計画の作成と実施を、受入れ企業から受託します。育成就労からの移行も、同じ担当者がそのまま引き継ぎます。</p>
+        <ul class="checks" style="margin-top:12px">
+          <li>事前ガイダンス、出入国時の送迎</li>
+          <li>住居の確保と生活に必要な契約の支援</li>
+          <li>定期面談と行政機関への届出</li>
+          <li>在留資格の変更・更新手続きのご案内</li>
+        </ul>
+      </div>
+    </div>
+    <div class="svc-row" style="border-bottom:0;padding-bottom:0">
+      <div><h3>日本語教育・生活支援</h3><p class="svc-sub">働き続けるための土台づくり</p></div>
+      <div>
+        <p>A2相当の試験合格を目標にしたオンライン日本語講座を、勤務シフトに合わせて受講できます。通院の付き添いや役所の手続きなど、暮らしの支援も行います。</p>
+        <ul class="checks" style="margin-top:12px">
+          <li>レベル別のオンライン日本語講座（週2回）</li>
+          <li>技能検定・評価試験の受験対策</li>
+          <li>スピーチ発表会、地域交流行事の開催</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block sec-mist"><div class="wrap">
+    <h2>受入れまでの流れ</h2>
+    <p class="prose">ご相談から配属後の訪問まで、8つのステップで進みます。</p>
+    <p style="margin-top:24px"><a class="text-link" href="#nagare">受入れの流れを詳しく見る</a></p>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>受入れ対応国</h2>
+    <ul class="fields"><li>フィリピン</li><li>ベトナム</li><li>インドネシア</li><li>ミャンマー</li><li>ネパール</li></ul>
+    <p style="margin-top:40px"><a class="btn btn-green" href="#toiawase">受入れについて相談する</a></p>
+  </div></section>
+</div>
+
+<!-- ================= 受入れの流れ ================= -->
+<div class="view" data-view="nagare" hidden>
+  <div class="page-head"><div class="wrap">
+    <p class="crumb"><a href="#home">トップ</a> ＞ 受入れの流れ</p>
+    <h1>受入れの流れ</h1>
+    <p>ご相談から配属後の訪問まで、8つのステップで進みます。</p>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <h2>ご相談から配属後まで</h2>
+    <ol class="flow">
+      <li><h3>ご相談</h3><p>担当者が訪問し、受入れの目的、業務内容、人数を伺います。制度のしくみと費用の見積もりもこの場でご説明します。</p></li>
+      <li><h3>組合へのご加入・求人のお申込み</h3><p>組合員としてご加入いただき、求人の条件（業務、賃金、住居など）を決めます。</p></li>
+      <li><h3>募集・面接</h3><p>送出機関を通じて募集し、現地またはオンラインで面接を行います。通訳は当組合の職員が担当します。</p></li>
+      <li><h3>育成就労計画の認定申請</h3><p>3年間の育成就労計画の作成を当組合が指導し、外国人育成就労機構へ認定を申請します。</p></li>
+      <li><h3>入国前講習・在留資格の申請</h3><p>現地で日本語と日本の生活についての講習を受けます。並行して在留資格認定証明書の交付を申請します。</p></li>
+      <li><h3>入国・入国後講習</h3><p>入国後、当組合の研修施設で日本語、生活一般、法的保護についての講習を行います。</p></li>
+      <li><h3>配属・就労開始</h3><p>講習を終えた外国人材が貴社に配属されます。初日は当組合の職員が同行し、母国語で説明を補います。</p></li>
+      <li><h3>配属後の訪問・監査</h3><p>定期的に事業所を訪問し、育成の進み具合と生活の状況を確認します。試験の受験手続きもご案内します。</p></li>
+    </ol>
+    <p class="note">入国までにかかる期間は、国や分野、申請の時期によって異なります。貴社の場合の目安は、ご相談の際にお伝えします。</p>
+  </div></section>
+
+  <section class="block sec-mist"><div class="wrap">
+    <h2>よくあるご質問</h2>
+    <div class="faq" style="background:#fff;padding:0 20px;border:1px solid var(--line)">
+        <details><summary>初めての受入れですが、大丈夫でしょうか。</summary><p>はい。組合員企業の約4割は、当組合で初めて外国人材を受け入れた企業さまです。業務内容の整理から住居の準備、社内への説明まで、担当者が順を追ってご案内します。</p></details>
+        <details><summary>技能実習生が在籍しています。育成就労が始まって、どうなりますか。</summary><p>在籍中の技能実習生は、認定された技能実習計画の期間が終わるまで実習を続けられます。その後の進み方は個別の状況によって異なりますので、担当者が一緒に確認します。</p></details>
+        <details><summary>本人の希望で転籍されてしまうのが心配です。</summary><p>本人の意向による転籍には、就労期間や試験の合格などの要件があります。当組合では、評価や昇給のしくみづくり、日本語学習の支援など、長く働きたいと思える職場づくりをお手伝いしています。</p></details>
+        <details><summary>費用はどのくらいかかりますか。</summary><p>入国までにかかる費用と、配属後の毎月の監理支援費があります。受入れ人数や国によって変わりますので、ご相談の際に見積書をお出しします。</p></details>
+        <details><summary>何名から受け入れられますか。</summary><p>1名から受け入れられます。受け入れられる人数の上限は、常勤職員の数や分野によって決まります。貴社の場合の人数は、ご相談の際にお伝えします。</p></details>
+      </div>
+    <p style="margin-top:40px"><a class="btn btn-green" href="#toiawase">受入れについて相談する</a></p>
+  </div></section>
+</div>
+
+<!-- ================= 活動報告 ================= -->
+<div class="view" data-view="katsudo" hidden>
+  <div class="page-head"><div class="wrap">
+    <p class="crumb"><a href="#home">トップ</a> ＞ 活動報告</p>
+    <h1>活動報告</h1>
+    <p>講習や日本語教室、交流行事の様子を、職員がお伝えします。</p>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <div class="reports">
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：入国後講習の教室">［写真］入国後講習の教室</div>
+          <div class="report-meta"><span>入国後講習</span><time datetime="2027-04-26">2027.04.26</time></div>
+          <h3>育成就労 第1期生の入国後講習が始まりました</h3><p>フィリピンとインドネシアから来日した12名が、日本語と生活のルールを学んでいます。</p>
+        </a></article>
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：スピーチ発表会">［写真］スピーチ発表会</div>
+          <div class="report-meta"><span>日本語教育</span><time datetime="2027-03-15">2027.03.15</time></div>
+          <h3>春の日本語スピーチ発表会を開催しました</h3><p>32名が参加し、仕事で覚えた言葉や将来の目標を日本語で発表しました。</p>
+        </a></article>
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：特定技能へ移行した先輩">［写真］特定技能へ移行した先輩</div>
+          <div class="report-meta"><span>インタビュー</span><time datetime="2027-02-08">2027.02.08</time></div>
+          <h3>特定技能へ移行した先輩に、3年間の歩みを聞きました</h3><p>食品製造の現場でラインリーダーを務めるグエンさんに、試験勉強の工夫を伺いました。</p>
+        </a></article>
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：地域の清掃活動">［写真］地域の清掃活動</div>
+          <div class="report-meta"><span>交流行事</span><time datetime="2027-01-20">2027.01.20</time></div>
+          <h3>組合員企業と合同で、地域の清掃活動に参加しました</h3><p>外国人材と企業の担当者あわせて45名が、駅前から河川敷までを清掃しました。</p>
+        </a></article>
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：訪問指導の様子">［写真］訪問指導の様子</div>
+          <div class="report-meta"><span>訪問指導</span><time datetime="2026-12-11">2026.12.11</time></div>
+          <h3>年末の訪問指導で、冬の暮らしの注意点をお伝えしました</h3><p>暖房器具の使い方、雪道の歩き方、年末年始の病院の探し方を母国語で説明しました。</p>
+        </a></article>
+        <article class="report"><a href="#katsudo">
+          <div class="ph" role="img" aria-label="写真の差し替え位置：技能検定の練習">［写真］技能検定の練習</div>
+          <div class="report-meta"><span>試験対策</span><time datetime="2026-11-05">2026.11.05</time></div>
+          <h3>技能検定に向けた実技の練習会を行いました</h3><p>組合員企業の指導員にご協力いただき、溶接と機械加工の課題に取り組みました。</p>
+        </a></article>
+    </div>
+      <div class="gallery-head"><span>現場で活躍する仲間たち</span><h3>それぞれの職場で、技能と日本語を身につけています</h3></div>
+      <div class="gallery">
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：工業製品製造業">［写真］工業製品製造業</div><figcaption>工業製品製造業</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：建設">［写真］建設</div><figcaption>建設</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：休日の交流会">［写真］休日の交流会</div><figcaption>休日の交流会</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：自動車整備">［写真］自動車整備</div><figcaption>自動車整備</figcaption></figure>
+        <figure><div class="ph" role="img" aria-label="写真の差し替え位置：飲食料品製造業">［写真］飲食料品製造業</div><figcaption>飲食料品製造業</figcaption></figure>
+      </div>
+      <p class="note">ご本人と受入れ企業さまの同意を得て掲載しています。</p>
+  </div></section>
+</div>
+
+<!-- ================= 組合概要 ================= -->
+<div class="view" data-view="kumiai" hidden>
+  <div class="page-head"><div class="wrap">
+    <p class="crumb"><a href="#home">トップ</a> ＞ 組合概要</p>
+    <h1>組合概要</h1>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <h2>ごあいさつ</h2>
+    <div class="greeting">
+      <div class="prose">
+        <p>協同組合アジアは2008年の設立以来、中小・中堅企業の皆さまとともに、外国人材の受入れに取り組んでまいりました。</p>
+        <p>育成就労制度の開始により、外国人材は「いずれ帰国する人」から「ともに働き続ける仲間」へと位置づけが変わりました。企業には育てる責任が、私たち監理支援機関にはそれを支える責任が、これまで以上に求められています。</p>
+        <p>当組合は、法令を守ることを第一に、働く人と受け入れる企業の双方から信頼される組合であり続けます。受入れを検討されている企業さまは、どうぞお気軽にご相談ください。</p>
+        <p class="sign"><small>協同組合アジア 代表理事</small>鈴木 愛蒔亜</p>
+      </div>
+      <div class="about-pic"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" alt="" loading="lazy" onerror="this.remove()"></div>
+    </div>
+  </div></section>
+
+  <section class="block sec-mist"><div class="wrap">
+    <h2>大切にしていること</h2>
+    <div class="values">
+      <div class="value">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#fff"/><path d="M22 20h22l8 8v26H22z" fill="none" stroke="#17513F" stroke-width="3" stroke-linejoin="round"/><path d="M28 34h16M28 42h16" stroke="#17513F" stroke-width="3"/><circle cx="50" cy="50" r="9" fill="#E5A520"/><path d="M46 50l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.5"/></svg>
+        <h3>法令を守る</h3>
+        <p>外部監査人による監査を受け、結果を組合員企業に報告しています。都合の悪いことほど早くお伝えします。</p>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#fff"/><circle cx="26" cy="28" r="6" fill="#17513F"/><path d="M15 50c0-8 5-12 11-12s11 4 11 12" fill="#17513F"/><circle cx="47" cy="30" r="6" fill="#E5A520"/><path d="M36 52c0-8 5-12 11-12s11 4 11 12" fill="#E5A520"/></svg>
+        <h3>両方の声を聞く</h3>
+        <p>企業の事情と、働く人の気持ち。どちらか一方の話だけで判断せず、必ず双方から聞き取ります。</p>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#fff"/><path d="M16 52h12v-8h10v-8h10v-8h10" fill="none" stroke="#17513F" stroke-width="3" stroke-linejoin="round"/><path d="M54 14v14" stroke="#17513F" stroke-width="3"/><path d="M54 14l-12 4 12 5z" fill="#E5A520"/></svg>
+        <h3>3年後の先まで考える</h3>
+        <p>育成就労の3年間で終わりにしません。特定技能への移行と、その後の働き方まで一緒に計画します。</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>概要</h2>
+    <table class="tbl">
+      <tr><th scope="row">名称</th><td>協同組合アジア</td></tr>
+      <tr><th scope="row">設立</th><td>2008年4月</td></tr>
+      <tr><th scope="row">代表理事</th><td>鈴木 愛蒔亜</td></tr>
+      <tr><th scope="row">所在地</th><td>〒100-0000 東京都千代田区〇〇1-2-3 アジアビル4階</td></tr>
+      <tr><th scope="row">電話</th><td>03-0000-0000（平日 9:00〜17:30）</td></tr>
+      <tr><th scope="row">出資金</th><td>2,400万円</td></tr>
+      <tr><th scope="row">組合員数</th><td>86社（2027年4月現在）</td></tr>
+      <tr><th scope="row">許可・登録</th><td>監理支援機関 許可番号 許0000000000<br>登録支援機関 登録番号 00登-000000<br>無料職業紹介事業 13-特-000000</td></tr>
+      <tr><th scope="row">事業内容</th><td>育成就労 監理支援事業／特定技能 登録支援事業／共同購買事業／教育情報提供事業</td></tr>
+      <tr><th scope="row">外部監査人</th><td>〇〇法律事務所 弁護士 佐藤 明</td></tr>
+    </table>
+  </div></section>
+
+  <section class="block sec-mist"><div class="wrap">
+    <h2>沿革</h2>
+    <dl class="history">
+      <div><dt>2008年4月</dt><dd>協同組合アジア設立</dd></div>
+      <div><dt>2009年10月</dt><dd>外国人技能実習生の受入れ事業を開始</dd></div>
+      <div><dt>2017年11月</dt><dd>技能実習法の施行に伴い、監理団体（一般監理事業）の許可を取得</dd></div>
+      <div><dt>2019年6月</dt><dd>登録支援機関として登録。特定技能の支援事業を開始</dd></div>
+      <div><dt>2023年4月</dt><dd>オンライン日本語講座を開講</dd></div>
+      <div><dt>2027年4月</dt><dd>監理支援機関の許可を受け、育成就労 監理支援事業を開始</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <h2>アクセス</h2>
+    <div class="map">地図（Googleマップ等を埋め込みます）</div>
+    <p style="margin-top:20px">東京メトロ〇〇線「〇〇駅」3番出口より徒歩4分</p>
+  </div></section>
+</div>
+
+<!-- ================= お問い合わせ ================= -->
+<div class="view" data-view="toiawase" hidden>
+  <div class="page-head"><div class="wrap">
+    <p class="crumb"><a href="#home">トップ</a> ＞ お問い合わせ</p>
+    <h1>お問い合わせ</h1>
+    <p>受入れのご相談、制度に関するご質問を承ります。2営業日以内に担当者からご連絡します。</p>
+  </div></div>
+
+  <section class="block"><div class="wrap">
+    <div class="contact-tel">
+      <div><div style="font-weight:700">お電話でのご相談</div><div style="font-size:14px;color:var(--sub)">平日 9:00〜17:30</div></div>
+      <strong>03-0000-0000</strong>
+    </div>
+    <form class="form" id="contactForm" novalidate>
+      <div class="field"><label for="f-company">会社名<span class="req">必須</span></label><input id="f-company" name="company" type="text" autocomplete="organization" required></div>
+      <div class="field"><label for="f-name">ご担当者名<span class="req">必須</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-mail">メールアドレス<span class="req">必須</span></label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="f-tel">電話番号</label><input id="f-tel" name="tel" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-type">ご相談の内容</label>
+        <select id="f-type" name="type">
+          <option>育成就労での受入れを検討している</option>
+          <option>技能実習からの切り替えについて</option>
+          <option>特定技能の支援委託について</option>
+          <option>組合への加入について</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="field"><label for="f-body">お問い合わせ内容<span class="req">必須</span></label><textarea id="f-body" name="body" required></textarea></div>
+      <div class="form-act"><button class="btn btn-green" type="submit">入力内容を送信する</button></div>
+      <p class="form-msg" id="formMsg" role="status" hidden></p>
+    </form>
+  </div></section>
+</div>
+
+</main>
+
+<section class="cta" id="cta">
+  <div class="wrap cta-in">
+    <div>
+      <h2>はじめての受入れも、制度の切り替えも。<br>まずはお話をお聞かせください。</h2>
+      <p>ご相談と資料のお届けは無料です。担当者が貴社へ伺うこともできます。</p>
+    </div>
+    <div class="cta-act">
+      <a class="btn btn-main" href="#toiawase">フォームで相談する</a>
+      <a class="cta-tel" href="tel:0300000000">03-0000-0000<small>平日 9:00〜17:30</small></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-name">協同組合アジア</div>
+        <address>〒100-0000 東京都千代田区〇〇1-2-3 アジアビル4階<br>電話 03-0000-0000／FAX 03-0000-0001<br>監理支援機関 許可番号 許0000000000<br>登録支援機関 登録番号 00登-000000</address>
+      </div>
+      <nav class="foot-nav" aria-label="フッターメニュー">
+        <a href="#home">トップ</a>
+        <a href="#seido">育成就労制度</a>
+        <a href="#jigyo">事業内容</a>
+        <a href="#nagare">受入れの流れ</a>
+        <a href="#jirei">導入事例</a>
+        <a href="#katsudo">活動報告</a>
+        <a href="#oshirase">お知らせ</a>
+        <a href="#faq">よくあるご質問</a>
+        <a href="#kumiai">組合概要</a>
+        <a href="#toiawase">お問い合わせ</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2027 協同組合アジア　<a href="#kumiai">個人情報保護方針</a></span>
+      <span class="sample-note">このサイトは制作見本です。掲載の団体名・人物・番号・事例は架空のものです。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views = {};
+  document.querySelectorAll('.view').forEach(function(v){ views[v.dataset.view] = v; });
+  var gnav = document.getElementById('gnav');
+  var btn = document.querySelector('.menu-btn');
+  var cta = document.getElementById('cta');
+
+  function show(){
+    var name = (location.hash || '#home').slice(1);
+    var anchor = null;
+    if(!views[name]){
+      anchor = document.getElementById(name);
+      name = 'home';
+    }
+    Object.keys(views).forEach(function(k){ views[k].hidden = (k !== name); });
+    cta.hidden = (name === 'toiawase');
+    document.querySelectorAll('[data-nav]').forEach(function(a){
+      if(a.dataset.nav === name){ a.setAttribute('aria-current','page'); } else { a.removeAttribute('aria-current'); }
+    });
+    gnav.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    if(anchor && anchor !== cta){
+      var y = anchor.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo(0, y);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  btn.addEventListener('click', function(){
+    var open = gnav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  });
+
+  var form = document.getElementById('contactForm');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var missing = [];
+    form.querySelectorAll('[required]').forEach(function(el){
+      if(!el.value.trim()){ missing.push(form.querySelector('label[for="'+el.id+'"]').firstChild.textContent); }
+    });
+    msg.hidden = false;
+    if(missing.length){
+      msg.textContent = '次の項目を入力してください：' + missing.join('、');
+    } else {
+      msg.textContent = '入力内容を確認しました。このサイトは制作見本のため、実際には送信されません。';
+    }
+  });
+})();
+</script>
+</body>
+</html>
