@@ -21,6 +21,14 @@ p{line-height:1.9;margin:0 0 32px}
 .desc{font-size:14px;line-height:1.8}
 .back{display:inline-block;margin-top:40px;font-size:14px}
 .list-fill{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.custom{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.custom li{background:#fffdf8;border:2px solid #1f2321;border-radius:20px;padding:20px 22px}
+.custom h3{margin:0 0 6px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:10px}
+.custom h3::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #1f2321;background:var(--c,#f0b847);flex:none}
+.custom p{margin:0;font-size:14px;line-height:1.8}
+.note{font-size:13px;line-height:1.8;margin:20px 0 0}
+.ask{display:inline-block;margin-top:28px;background:#f0b847;border:2px solid #1f2321;border-radius:999px;box-shadow:4px 4px 0 #1f2321;padding:12px 28px;font-weight:700;text-decoration:none}
+.ask:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #1f2321}
 h2.sec{font-size:32px;font-weight:900;margin:0 0 12px;margin-top:72px;padding-top:56px;border-top:2px dashed #1f2321}
 </style>
 </head>
@@ -64,6 +72,22 @@ h2.sec{font-size:32px;font-weight:900;margin:0 0 12px;margin-top:72px;padding-to
       <div class="desc">水色とフラットなイラストで、教室から日本の職場までの「ことばの道」を描いたサイト。トップページと学校案内4ページ。</div>
     </a>
   </div>
+  <h2 class="sec" id="custom">カスタマイズできること</h2>
+  <p>見本のデザインをもとに、貴団体・貴校に合わせて作り込みます。見本どうしの組み合わせ（例：スタンダード版の構成にイラスト版の絵を使う）もご相談いただけます。</p>
+  <ul class="custom">
+    <li style="--c:#f0b847"><h3>色・書体</h3><p>ロゴの色や団体のイメージに合わせて、配色とフォントを変更します。</p></li>
+    <li style="--c:#5fc0cf"><h3>団体名・ロゴ・文章</h3><p>団体名やロゴを差し替え、事業内容や代表あいさつは実際の内容にあわせて書き起こします。</p></li>
+    <li style="--c:#ea86a6"><h3>写真・イラスト</h3><p>事務所や研修、現場の写真に差し替えます。写真がない場合は、素材写真やイラストで仕上げます。</p></li>
+    <li style="--c:#DCE9E2"><h3>ページの追加・削減</h3><p>求人・採用、送り出し国の紹介、活動報告など、必要なページを足したり減らしたりできます。</p></li>
+    <li style="--c:#CFEAF6"><h3>制度の説明</h3><p>育成就労・特定技能の説明を、受入企業向けにわかりやすい言葉でまとめます。</p></li>
+    <li style="--c:#f0b847"><h3>タガログ語・英語のページ</h3><p>実習生やご家族向けのページを、タガログ語・英語の通訳者が翻訳して用意できます。</p></li>
+    <li style="--c:#5fc0cf"><h3>お問い合わせフォーム</h3><p>入力項目や送信先のメールアドレスを、業務の流れにあわせて設定します。</p></li>
+    <li style="--c:#ea86a6"><h3>お持ちのドメインで公開</h3><p>今お使いのドメインでの公開や、既存サイトからの切り替えもご相談ください。</p></li>
+    <li style="--c:#DCE9E2"><h3>公開後の更新・保守</h3><p>お知らせの更新や、制度改正にあわせた文章の修正など、公開後の保守もご相談いただけます。</p></li>
+  </ul>
+  <p class="note">※ すべての見本はスマートフォン表示に対応しています。<br>※ イラストは商用利用できる素材サイトのものを使います。素材の著作権は納品物に含まれません。</p>
+  <a class="ask" href="/#contact">料金・納期について問い合わせる</a>
+  <br>
   <a class="back" href="/">← アジアタガログ語通訳 トップへ</a>
 </div>
 </body>
