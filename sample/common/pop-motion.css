@@ -1,0 +1,26 @@
+/* ポップ版モーション（制作見本） */
+.pm-loader{position:fixed;inset:0;z-index:9999;pointer-events:none}
+.pm-loader i{position:absolute;left:0;right:0;height:34%;animation:pm-wipe .7s cubic-bezier(.7,0,.2,1) forwards}
+.pm-loader i:nth-child(1){top:0;background:#f0b847;animation-delay:.25s}
+.pm-loader i:nth-child(2){top:33%;background:#5fc0cf;animation-delay:.33s}
+.pm-loader i:nth-child(3){top:66%;background:#ea86a6;animation-delay:.41s}
+.pm-loader b{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fffdf8;border:3px solid #1f2321;box-shadow:4px 4px 0 #1f2321;animation:pm-pop .5s cubic-bezier(.34,1.56,.64,1) both,pm-out .25s .2s forwards}
+@keyframes pm-wipe{to{transform:translateX(102%)}}
+@keyframes pm-pop{from{scale:0}}
+@keyframes pm-out{to{scale:0}}
+.pm-bar{position:fixed;left:0;top:0;height:4px;width:100%;background:#f0b847;transform-origin:left;scale:0 1;z-index:9998;pointer-events:none}
+.pm .pm-r{opacity:0;translate:0 40px;rotate:var(--pm-rot,0deg);scale:.94;transition:opacity .5s ease,translate .8s cubic-bezier(.34,1.56,.64,1),rotate .8s cubic-bezier(.34,1.56,.64,1),scale .8s cubic-bezier(.34,1.56,.64,1);transition-delay:var(--pm-d,0s)}
+.pm .pm-r.pm-in{opacity:1;translate:none;rotate:none;scale:none}
+.pm .pm-ch{display:inline-block;opacity:0;translate:0 .6em;rotate:8deg;transition:opacity .3s,translate .6s cubic-bezier(.34,1.8,.64,1),rotate .6s cubic-bezier(.34,1.8,.64,1);transition-delay:calc(var(--i)*.035s)}
+.pm .pm-in .pm-ch,.pm .pm-ch.pm-in{opacity:1;translate:none;rotate:none}
+.pm .pm-float{animation:pm-bob 4.5s ease-in-out infinite alternate;animation-delay:var(--pm-fd,0s)}
+@keyframes pm-bob{from{translate:0 0}to{translate:0 -12px}}
+.pm a.card,.pm .btn,.pm a.pill{transition:translate .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,opacity .5s,scale .3s}
+.pm a.card:hover{translate:-3px -4px!important;box-shadow:9px 9px 0 #1f2321}
+.pm .btn:hover,.pm a.pill:hover{animation:pm-jelly .55s}
+@keyframes pm-jelly{30%{scale:1.08 .92}50%{scale:.95 1.05}70%{scale:1.03 .97}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){
+.pm-loader{display:none}
+.pm .pm-r,.pm .pm-ch{translate:none!important;rotate:none!important;scale:none!important;transition:opacity .6s!important}
+.pm .pm-float,.pm .btn:hover,.pm a.pill:hover{animation:none!important}
+}
