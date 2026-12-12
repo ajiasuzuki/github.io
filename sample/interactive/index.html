@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>協同組合アジア トップページ（インタラクティブ版）｜制作見本</title>
+<meta name="description" content="協同組合アジアは、育成就労制度の監理支援機関として、中堅企業の外国人材の受入れから特定技能への移行までを一貫して支援します。">
+<meta name="theme-color" content="#1B2F4E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ai:#1B2F4E;        /* 藍 */
+  --ai-deep:#122139;
+  --ai-soft:#2C4568;
+  --asagi:#2A97A8;     /* 浅葱 */
+  --asagi-deep:#1E7684;
+  --asagi-pale:#DDF0F2;
+  --mist:#EAF0F3;
+  --paper:#FAFBFA;
+  --ink:#1F2429;
+  --ink-2:#4D5863;
+  --ink-3:#7A858F;
+  --line:#D6DFE4;
+  --white:#fff;
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --wrap:1200px;
+  --pad:clamp(20px,5vw,56px);
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --header:76px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 12px);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--gothic);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.9;letter-spacing:.04em;font-feature-settings:"palt" 1;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--asagi);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--ai);color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- photo frame with designed fallback ---------- */
+.ph{position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 85% 10%,rgba(42,151,168,.55),transparent 55%),
+  radial-gradient(90% 80% at 10% 100%,rgba(255,255,255,.12),transparent 60%),
+  linear-gradient(150deg,var(--ai-soft),var(--ai-deep))}
+.ph::before{content:"";position:absolute;inset:0;opacity:.22;background-image:
+  repeating-linear-gradient(115deg,rgba(255,255,255,.5) 0 1px,transparent 1px 22px)}
+.ph img{position:relative;width:100%;height:100%;object-fit:cover}
+.ph.is-broken img{display:none}
+.ph-alt{background:radial-gradient(100% 90% at 20% 0%,rgba(42,151,168,.45),transparent 60%),linear-gradient(160deg,#3A5679,#1B2F4E)}
+.ph-light{background:radial-gradient(100% 90% at 80% 0%,#cfe8ec,transparent 60%),linear-gradient(160deg,#e3ecf0,#c3d3dc)}
+.ph-light::before{background-image:repeating-linear-gradient(115deg,rgba(27,47,78,.25) 0 1px,transparent 1px 22px)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:.08em;text-decoration:none;border:1.5px solid transparent;transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--asagi);color:#fff}
+.btn-primary:hover{background:var(--asagi-deep)}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-ink{background:var(--ai);color:#fff}
+.btn-ink:hover{background:var(--ai-deep)}
+.btn-line{border-color:var(--ai);color:var(--ai)}
+.btn-line:hover{background:var(--ai);color:#fff}
+
+/* ---------- header ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--asagi);z-index:120}
+.header{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--header);transition:background .35s,box-shadow .35s,height .35s}
+.header.is-solid{background:rgba(250,251,250,.94);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 1px 0 var(--line)}
+.header-in{height:100%;display:flex;align-items:center;gap:28px;max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;transition:color .35s}
+.header.is-solid .logo{color:var(--ai)}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font-family:var(--mincho);font-size:21px;font-weight:700;letter-spacing:.12em;line-height:1.2}
+.logo small{display:block;font-size:10.5px;letter-spacing:.14em;opacity:.8;line-height:1.3}
+.gnav{margin-left:auto;display:flex;gap:4px}
+.gnav a{position:relative;padding:8px 12px;text-decoration:none;font-size:14.5px;font-weight:500;color:#fff;transition:color .3s}
+.header.is-solid .gnav a{color:var(--ink)}
+.gnav a::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--asagi);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.gnav a:hover::after,.gnav a.is-current::after{transform:scaleX(1)}
+.h-tel{display:flex;flex-direction:column;line-height:1.25;color:#fff;text-decoration:none;transition:color .3s}
+.header.is-solid .h-tel{color:var(--ai)}
+.h-tel b{font-size:18px;letter-spacing:.06em}
+.h-tel small{font-size:10.5px;opacity:.8}
+.header .btn{min-height:44px;padding:0 20px;font-size:14px}
+.menu-btn{display:none;margin-left:auto;width:48px;height:48px;border:0;background:transparent;border-radius:50%;position:relative}
+.menu-btn span{position:absolute;left:13px;right:13px;height:2px;background:#fff;transition:transform .35s var(--ease),opacity .2s,background .3s}
+.header.is-solid .menu-btn span,.menu-open .menu-btn span{background:var(--ai)}
+.menu-btn span:nth-child(1){top:17px}.menu-btn span:nth-child(2){top:23px}.menu-btn span:nth-child(3){top:29px}
+.menu-open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-open .menu-btn span:nth-child(2){opacity:0}
+.menu-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:90;background:var(--paper);padding:calc(var(--header) + 24px) var(--pad) 40px;display:flex;flex-direction:column;gap:6px;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}
+.menu-open .drawer{visibility:visible;opacity:1}
+.drawer a.dl{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-size:18px;font-family:var(--mincho);font-weight:600;color:var(--ai)}
+.drawer .btn{margin-top:24px}
+.drawer .tel{margin-top:16px;text-align:center;color:var(--ai);text-decoration:none;font-weight:700;font-size:20px}
+.menu-open .logo{color:var(--ai)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:max(720px,100svh);display:grid;grid-template-columns:minmax(500px,40%) 1fr;background:var(--ai);color:#fff;overflow:hidden}
+.hero-copy{position:relative;z-index:2;display:flex;gap:clamp(24px,3vw,44px);padding:calc(var(--header) + 56px) clamp(24px,3.5vw,56px) 120px;justify-content:flex-end}
+.hero-title{writing-mode:vertical-rl;font-family:var(--mincho);font-weight:600;font-size:clamp(40px,4.4vw,68px);line-height:1.55;letter-spacing:.22em;margin:0;white-space:nowrap}
+.hero-title .ln{display:block;overflow:hidden}
+.hero-title .ln>span{display:block;transform:translateY(-105%);transition:transform 1.2s var(--ease)}
+.hero-title .ln:nth-child(2){padding-top:2.2em}
+.is-loaded .hero-title .ln>span{transform:none}
+.is-loaded .hero-title .ln:nth-child(2)>span{transition-delay:.25s}
+.hero-side{display:flex;flex-direction:column;justify-content:flex-end;max-width:330px;opacity:0;transform:translateY(16px);transition:opacity 1s .9s,transform 1s .9s var(--ease)}
+.is-loaded .hero-side{opacity:1;transform:none}
+.hero-side .role{font-size:13px;letter-spacing:.12em;color:#A9D8DF;margin:0 0 18px;line-height:1.7}
+.hero-side p.lead{font-size:15px;line-height:2.05;margin:0 0 32px;color:rgba(255,255,255,.88)}
+.hero-side .btns{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.hero-side .btn{white-space:nowrap}
+.hero-media{position:relative;clip-path:inset(0 0 0 100%);transition:clip-path 1.5s .15s var(--ease)}
+.is-loaded .hero-media{clip-path:inset(0 0 0 0)}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.6s ease}
+.slide.is-active{opacity:1}
+.slide img{transform:scale(1.12);transform-origin:var(--o,60% 40%)}
+.slide.is-active img{animation:kenburns 9s linear forwards}
+@keyframes kenburns{from{transform:scale(1.12)}to{transform:scale(1.0)}}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,47,78,.55),transparent 28%),linear-gradient(0deg,rgba(18,33,57,.6),transparent 35%);pointer-events:none}
+.hero-cap{position:absolute;right:clamp(20px,3vw,48px);bottom:120px;z-index:3;display:flex;align-items:flex-end;gap:20px}
+.hero-cap p{margin:0;font-size:13px;line-height:1.7;text-align:right;max-width:280px;color:rgba(255,255,255,.92);min-height:3.4em}
+.dots{display:flex;gap:8px}
+.dots button{width:44px;height:28px;border:0;background:transparent;padding:0;position:relative}
+.dots button::before,.dots button i{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:rgba(255,255,255,.35)}
+.dots button i{background:#fff;transform:scaleX(0);transform-origin:left}
+.dots button.is-active i{animation:bar 7s linear forwards}
+.dots button.is-done i{transform:scaleX(1)}
+@keyframes bar{to{transform:scaleX(1)}}
+.hero-bar{position:absolute;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:minmax(500px,40%) 1fr}
+.hero-bar ul{grid-column:2;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);color:var(--ink);padding:0}
+.hero-bar li{display:flex;align-items:center;gap:14px;padding:22px clamp(16px,2vw,32px);font-size:14px;line-height:1.55;border-left:1px solid var(--line)}
+.hero-bar li:first-child{border-left:0}
+.hero-bar svg{width:30px;height:30px;color:var(--asagi);flex:none}
+.hero-bar b{display:block;font-size:15px;color:var(--ai)}
+.scroll-cue{position:absolute;left:clamp(24px,3.5vw,56px);bottom:36px;z-index:3;font-size:11px;letter-spacing:.2em;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.7)}
+.scroll-cue::after{content:"";width:1px;height:56px;background:linear-gradient(rgba(255,255,255,.8),transparent);animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- notice ---------- */
+.notice{border-bottom:1px solid var(--line);background:var(--white)}
+.notice .wrap{display:flex;align-items:center;gap:24px;min-height:68px;font-size:14.5px}
+.notice .tag{flex:none;font-size:12px;font-weight:700;color:var(--asagi-deep);background:var(--asagi-pale);padding:3px 12px;border-radius:999px}
+.notice time{flex:none;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.notice a{text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notice a:hover{color:var(--asagi-deep);text-decoration:underline}
+.notice .more{margin-left:auto;flex:none;font-size:13px;color:var(--ai);font-weight:700}
+
+/* ---------- section scaffolding ---------- */
+.sec{padding:clamp(88px,11vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(48px,6vw,80px)}
+.sec-head .kicker{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:0;font-size:13px;font-weight:700;color:var(--asagi-deep);letter-spacing:.14em}
+.sec-head .kicker::before{content:"";width:28px;height:2px;background:var(--asagi)}
+.h2{font-family:var(--mincho);font-weight:600;font-size:clamp(26px,3vw,40px);line-height:1.5;letter-spacing:.06em;margin:0;color:var(--ai)}
+.sec-head p.desc{margin:0;color:var(--ink-2);max-width:34em}
+.on-dark .h2{color:#fff}
+.on-dark .sec-head p.desc{color:rgba(255,255,255,.75)}
+.on-dark .sec-head .kicker{color:#8FD0DA}
+
+/* ---------- strengths ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ai);border-bottom:1px solid var(--line);margin-bottom:clamp(64px,8vw,110px)}
+.stat{padding:28px 24px 26px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat dt{font-size:13.5px;color:var(--ink-2);margin-bottom:8px}
+.stat dd{margin:0;font-family:var(--mincho);color:var(--ai);font-size:clamp(36px,4vw,54px);font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.stat dd small{font-family:var(--gothic);font-size:15px;font-weight:500;margin-left:4px;letter-spacing:.06em}
+.stat p{margin:10px 0 0;font-size:12px;color:var(--ink-3);line-height:1.6}
+.strengths{display:grid;gap:clamp(64px,8vw,120px)}
+.str{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.str:nth-child(even){grid-template-columns:1fr 1.05fr}
+.str:nth-child(even) .str-ph{order:2}
+.str-ph{aspect-ratio:4/3;border-radius:2px 64px 2px 2px}
+.str:nth-child(even) .str-ph{border-radius:64px 2px 2px 2px}
+.str h3{font-family:var(--mincho);font-weight:600;font-size:clamp(22px,2.4vw,30px);line-height:1.6;letter-spacing:.08em;color:var(--ai);margin:0 0 20px}
+.str p{margin:0 0 24px;color:var(--ink-2);max-width:31em}
+.str ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.str li{display:flex;gap:12px;font-size:14.5px;line-height:1.75}
+.str li::before{content:"";flex:none;width:18px;height:18px;margin-top:.35em;border-radius:50%;background:var(--asagi-pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E7684' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.lang-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lang-row span{font-size:13px;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:#fff}
+
+/* ---------- pathway (the showpiece) ---------- */
+.path-sec{background:var(--ai);color:#fff;position:relative;overflow:hidden}
+.path-sec::before{content:"";position:absolute;right:-12vw;top:-18vw;width:56vw;height:56vw;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 7vw rgba(255,255,255,.025),0 0 0 14vw rgba(255,255,255,.02)}
+.track{position:relative;margin:0 0 48px}
+.track ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.track ol::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.18)}
+.track .fill{position:absolute;left:0;top:27px;height:2px;background:linear-gradient(90deg,#8FD0DA,var(--asagi));width:0;transition:width .7s var(--ease)}
+.track li{position:relative}
+.track button{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;padding:0 12px 0 0;background:none;border:0;text-align:left;color:rgba(255,255,255,.6);transition:color .3s}
+.track .node{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ai);border:2px solid rgba(255,255,255,.28);font-family:var(--mincho);font-size:20px;font-weight:600;transition:background .35s,border-color .35s,color .35s,transform .35s var(--ease)}
+.track button:hover{color:#fff}
+.track button:hover .node{border-color:#8FD0DA}
+.track button.is-past .node{border-color:var(--asagi);color:#fff}
+.track button[aria-selected="true"]{color:#fff}
+.track button[aria-selected="true"] .node{background:var(--asagi);border-color:var(--asagi);color:#fff;transform:scale(1.08)}
+.track button[aria-selected="true"] .node::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(143,208,218,.6);animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
+.track .when{font-size:12px;letter-spacing:.1em;color:#8FD0DA}
+.track .what{font-size:15.5px;font-weight:700;line-height:1.5}
+.panel-wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14)}
+.panel-wrap>div{background:var(--ai-deep);padding:clamp(24px,3vw,40px)}
+.panel-wrap h3{font-family:var(--mincho);font-size:clamp(22px,2.2vw,28px);font-weight:600;margin:0 0 14px;line-height:1.5;letter-spacing:.06em}
+.panel-wrap h4{margin:0 0 14px;font-size:14px;color:#8FD0DA;letter-spacing:.1em;display:flex;align-items:center;gap:10px}
+.panel-wrap h4 svg{width:20px;height:20px}
+.panel-wrap p{margin:0;color:rgba(255,255,255,.82);font-size:15px}
+.panel-wrap ul{margin:0;padding:0 0 0 1.1em;color:rgba(255,255,255,.85);font-size:14.5px;line-height:1.85;display:grid;gap:6px}
+.panel-wrap ul li::marker{color:var(--asagi)}
+.panel-anim{animation:panelIn .5s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.goal{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;padding:6px 14px;border-radius:999px;background:rgba(42,151,168,.22);color:#BDE6EC}
+.path-nav{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:28px}
+.path-nav .note{font-size:12.5px;color:rgba(255,255,255,.6);margin:0;max-width:60em;line-height:1.7}
+.path-nav .ctrl{display:flex;gap:10px;flex:none}
+.round{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.round:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.round:disabled{opacity:.3;pointer-events:none}
+.round svg{width:20px;height:20px}
+
+/* ---------- services ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.svc{position:relative;padding:40px 32px 44px 0;border-bottom:1px solid var(--line)}
+.svc:not(:nth-child(3n+1)){padding-left:32px;border-left:1px solid var(--line)}
+.svc .ic{width:52px;height:52px;border-radius:14px;background:var(--mist);display:grid;place-items:center;color:var(--ai);margin-bottom:22px;transition:background .3s,color .3s}
+.svc .ic svg{width:28px;height:28px}
+.svc:hover .ic{background:var(--ai);color:#fff}
+.svc h3{margin:0 0 6px;font-size:19px;font-weight:700;color:var(--ai);letter-spacing:.06em}
+.svc .sub{font-size:12.5px;color:var(--asagi-deep);margin:0 0 14px;font-weight:700}
+.svc p{margin:0;color:var(--ink-2);font-size:14.5px;line-height:1.9}
+.svc.main{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-right:32px}
+.svc.main .ph{aspect-ratio:16/10;border-radius:2px 40px 2px 2px}
+
+/* ---------- network ---------- */
+.net-sec{background:var(--mist)}
+.net{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.net-map{position:relative;background:var(--white);border-radius:4px 80px 4px 4px;padding:clamp(12px,2vw,24px);box-shadow:0 1px 0 var(--line)}
+.net-map svg{width:100%;height:auto;display:block}
+.net-map .arc{fill:none;stroke:var(--asagi);stroke-width:1.6;stroke-dasharray:4 7;animation:flow 1.6s linear infinite;opacity:.55;transition:opacity .3s,stroke-width .3s}
+.net-map .arc.is-on{opacity:1;stroke-width:2.6}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.net-map .ctry{cursor:pointer}
+.net-map .ctry circle.c{fill:var(--white);stroke:var(--ai);stroke-width:2;transition:fill .3s,r .3s}
+.net-map .ctry text{font-family:var(--gothic);font-size:13px;fill:var(--ink);font-weight:500;pointer-events:none}
+.net-map .ctry.is-on circle.c,.net-map .ctry:hover circle.c{fill:var(--ai)}
+.net-map .ctry:focus{outline:none}
+.net-map .ctry:focus-visible circle.c{stroke:var(--asagi);stroke-width:4}
+.net-map .jp circle{fill:var(--ai)}
+.net-map .jp text{fill:var(--ai);font-family:var(--mincho);font-weight:700;font-size:15px}
+.net-map .pulse{fill:none;stroke:var(--ai);opacity:.4;animation:pulse 2.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{from{transform:scale(.6);opacity:.6}to{transform:scale(2.4);opacity:0}}
+.net-info h3{font-family:var(--mincho);font-weight:600;color:var(--ai);font-size:clamp(24px,2.6vw,32px);margin:0 0 6px;letter-spacing:.08em}
+.net-info .en{font-size:13px;color:var(--ink-3);margin:0 0 24px;letter-spacing:.08em}
+.net-info dl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 0 24px;border-top:1px solid var(--ai)}
+.net-info dl div{padding:16px 0;border-bottom:1px solid var(--line)}
+.net-info dt{font-size:12px;color:var(--ink-2)}
+.net-info dd{margin:0;font-family:var(--mincho);font-size:30px;font-weight:600;color:var(--ai);line-height:1.3;font-variant-numeric:tabular-nums}
+.net-info dd small{font-family:var(--gothic);font-size:13px;margin-left:2px}
+.net-info p{margin:0;color:var(--ink-2);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-size:13.5px;transition:background .25s,color .25s,border-color .25s}
+.chips button[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:#fff}
+
+/* ---------- cases ---------- */
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.filter button{border:1px solid var(--line);background:#fff;padding:8px 20px;border-radius:999px;font-size:14px;transition:background .25s,color .25s,border-color .25s}
+.filter button:hover{border-color:var(--ai)}
+.filter button[aria-pressed="true"]{background:var(--ai);border-color:var(--ai);color:#fff}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px}
+.case{display:flex;flex-direction:column;text-decoration:none}
+.case[hidden]{display:none}
+.case .ph{aspect-ratio:3/2;border-radius:2px;margin-bottom:20px}
+.case .ph img{transition:transform .9s var(--ease)}
+.case:hover .ph img{transform:scale(1.05)}
+.case .meta{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.case .meta span{font-size:12px;padding:2px 10px;border-radius:4px;background:var(--mist);color:var(--ai);font-weight:500}
+.case .meta span.ind{background:var(--asagi-pale);color:var(--asagi-deep);font-weight:700}
+.case h3{margin:0 0 10px;font-family:var(--mincho);font-size:19px;font-weight:600;line-height:1.65;color:var(--ai);letter-spacing:.04em}
+.case:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.case p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.85}
+.case .company{margin-top:14px;font-size:13px;color:var(--ink-3)}
+.case.feature{grid-column:span 2;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;background:var(--white);padding:24px;border:1px solid var(--line)}
+.case.feature .ph{aspect-ratio:4/3;margin:0}
+.case.feature h3{font-size:24px}
+.case.feature blockquote{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-family:var(--mincho);font-size:15.5px;color:var(--ai);line-height:1.9}
+.more-row{margin-top:56px;text-align:center}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+
+/* ---------- simulator ---------- */
+.sim-sec{background:var(--white);border-top:1px solid var(--line)}
+.sim{display:grid;grid-template-columns:340px 1fr;gap:clamp(32px,5vw,72px);align-items:start}
+.sim-form{background:var(--mist);padding:32px;border-radius:4px 40px 4px 4px;position:sticky;top:calc(var(--header) + 24px)}
+.field{margin-bottom:22px}
+.field label,.field .lbl{display:block;font-size:13.5px;font-weight:700;color:var(--ai);margin-bottom:8px}
+.field select,.field input{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+.field select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2F4E' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:40px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0;display:grid;place-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13.5px;font-weight:500;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.seg input:checked+label{background:var(--ai);border-color:var(--ai);color:#fff}
+.seg input:focus-visible+label{outline:3px solid var(--asagi);outline-offset:2px}
+.sim-form .hint{font-size:12px;color:var(--ink-2);line-height:1.7;margin:0}
+.sim-out .arrive{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding-bottom:24px;border-bottom:1px solid var(--ai);margin-bottom:8px}
+.sim-out .arrive span{font-size:14px;color:var(--ink-2)}
+.sim-out .arrive b{font-family:var(--mincho);font-size:clamp(30px,3.6vw,46px);color:var(--ai);font-weight:600;letter-spacing:.04em}
+.gantt{list-style:none;margin:0;padding:0}
+.gantt li{display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.gantt .gl b{display:block;font-size:14.5px;color:var(--ink);font-weight:700;line-height:1.5}
+.gantt .gl small{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.gantt .lane{position:relative;height:28px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/var(--cols) - 1px),var(--line) calc(100%/var(--cols) - 1px) calc(100%/var(--cols)))}
+.gantt .bar{position:absolute;top:5px;height:18px;border-radius:4px;background:var(--ai);transition:left .6s var(--ease),width .6s var(--ease)}
+.gantt .bar.us{background:var(--asagi)}
+.gantt .bar.gov{background:#8DA2B8}
+.gantt .bar.ext{background:repeating-linear-gradient(135deg,#C4D3DE 0 6px,#DCE6ED 6px 12px)}
+.months{display:grid;grid-template-columns:230px 1fr;gap:16px;margin-top:10px}
+.months div:last-child{display:grid;grid-template-columns:repeat(var(--cols),1fr);font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.sim-out .disc{font-size:12px;color:var(--ink-3);margin:18px 0 0;line-height:1.7}
+
+/* ---------- news ---------- */
+.news-grid{display:grid;grid-template-columns:260px 1fr;gap:clamp(32px,6vw,96px)}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tabs button{text-align:left;border:0;background:transparent;padding:12px 16px;border-radius:8px;font-size:15px;color:var(--ink-2);display:flex;justify-content:space-between;transition:background .25s,color .25s}
+.tabs button:hover{background:var(--mist)}
+.tabs button[aria-selected="true"]{background:var(--ai);color:#fff;font-weight:700}
+.tabs button span{font-size:12px;opacity:.7;font-variant-numeric:tabular-nums}
+.news-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ai)}
+.news-list li[hidden]{display:none}
+.news-list a{display:grid;grid-template-columns:112px 110px 1fr 24px;gap:16px;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .25s,padding .3s var(--ease)}
+.news-list a:hover{background:var(--white);padding-left:14px}
+.news-list time{font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.news-list .cat{font-size:12px;text-align:center;padding:3px 0;border-radius:4px;border:1px solid var(--line);color:var(--ink-2)}
+.news-list .cat.c-sys{border-color:var(--asagi);color:var(--asagi-deep)}
+.news-list .cat.c-sem{border-color:var(--ai);color:var(--ai)}
+.news-list .ttl{font-size:15px;line-height:1.7}
+.news-list svg{width:18px;height:18px;color:var(--ink-3)}
+
+/* ---------- company ---------- */
+.co{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.co-table{width:100%;border-collapse:collapse;font-size:15px}
+.co-table th,.co-table td{text-align:left;vertical-align:top;padding:18px 0;border-bottom:1px solid var(--line);line-height:1.8}
+.co-table tr:first-child th,.co-table tr:first-child td{border-top:1px solid var(--ai)}
+.co-table th{width:8.5em;color:var(--ai);font-weight:700;padding-right:20px}
+.msg{position:relative}
+.msg .ph{aspect-ratio:5/4;border-radius:2px 64px 2px 2px;margin-bottom:28px}
+.msg h3{font-family:var(--mincho);font-weight:600;font-size:clamp(20px,2vw,26px);color:var(--ai);line-height:1.7;margin:0 0 16px;letter-spacing:.06em}
+.msg p{margin:0 0 14px;color:var(--ink-2);font-size:15px}
+.msg .sign{text-align:right;font-family:var(--mincho);color:var(--ai);margin-top:20px}
+.msg .sign small{display:block;font-family:var(--gothic);font-size:12px;color:var(--ink-3)}
+
+/* ---------- faq ---------- */
+.faq-sec{background:var(--mist)}
+.faq{max-width:880px;margin:0 auto}
+.faq details{background:#fff;border-radius:10px;margin-bottom:12px;border:1px solid transparent;transition:border-color .3s}
+.faq details[open]{border-color:var(--line)}
+.faq summary{list-style:none;display:grid;grid-template-columns:40px 1fr 28px;gap:12px;align-items:center;padding:22px 24px;cursor:pointer;font-weight:700;font-size:16px;color:var(--ai);line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font-family:var(--mincho);font-size:22px;color:var(--asagi)}
+.faq summary .pm{position:relative;width:20px;height:20px}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--ai);transition:transform .35s var(--ease)}
+.faq summary .pm::after{transform:rotate(90deg)}
+.faq details[open] .pm::after{transform:rotate(0)}
+.faq .ans{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:0 24px 24px;color:var(--ink-2);font-size:15px}
+.faq .ans .a{font-family:var(--mincho);font-size:22px;color:var(--ai);line-height:1.4}
+.faq .ans p{margin:0}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;color:#fff;overflow:hidden;background:var(--ai-deep)}
+.cta .ph{position:absolute;inset:0}
+.cta .ph img{opacity:.38}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(18,33,57,.95) 30%,rgba(18,33,57,.55))}
+.cta .wrap{position:relative;z-index:2;padding-top:clamp(88px,10vw,140px);padding-bottom:clamp(88px,10vw,140px);display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.cta h2{font-family:var(--mincho);font-weight:600;font-size:clamp(28px,3.4vw,44px);line-height:1.55;margin:0 0 20px;letter-spacing:.08em}
+.cta p{margin:0;color:rgba(255,255,255,.82);max-width:30em}
+.cta-box{display:grid;gap:16px}
+.cta-tel{display:flex;align-items:center;gap:18px;padding:22px 26px;border:1px solid rgba(255,255,255,.3);border-radius:12px;text-decoration:none;transition:background .25s}
+.cta-tel:hover{background:rgba(255,255,255,.06)}
+.cta-tel svg{width:28px;height:28px;color:#8FD0DA;flex:none}
+.cta-tel b{display:block;font-size:26px;letter-spacing:.06em;line-height:1.3}
+.cta-tel small{font-size:12.5px;color:rgba(255,255,255,.7)}
+.cta-box .btn{min-height:64px;font-size:16px;border-radius:12px}
+
+/* ---------- footer ---------- */
+.footer{background:var(--ai-deep);color:rgba(255,255,255,.75);font-size:14px}
+.footer .top{display:grid;grid-template-columns:1.3fr 2fr;gap:48px;padding:72px 0 56px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer .logo{color:#fff;margin-bottom:22px}
+.footer address{font-style:normal;line-height:2}
+.fnav{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fnav h3{color:#fff;font-size:14px;margin:0 0 12px;letter-spacing:.1em}
+.fnav ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fnav a{text-decoration:none}
+.fnav a:hover{color:#fff;text-decoration:underline}
+.footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:24px 0 32px;font-size:12px}
+.footer .bottom a{text-decoration:none;margin-right:20px}
+.to-top{position:fixed;right:20px;bottom:20px;z-index:80;width:52px;height:52px;border-radius:50%;border:0;background:var(--ai);color:#fff;display:grid;place-items:center;box-shadow:0 6px 20px rgba(18,33,57,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.to-top.is-show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:22px;height:22px}
+
+/* ---------- dialog (contact) ---------- */
+dialog.contact{width:min(640px,calc(100% - 32px));max-height:calc(100svh - 32px);border:0;border-radius:16px;padding:0;color:var(--ink);background:var(--paper);box-shadow:0 30px 80px rgba(18,33,57,.35)}
+dialog.contact::backdrop{background:rgba(18,33,57,.6);backdrop-filter:blur(4px)}
+dialog.contact[open]{animation:dlg .45s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+.dlg-head{display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+.dlg-head h2{margin:0;font-family:var(--mincho);font-size:21px;color:var(--ai);letter-spacing:.08em}
+.x{width:44px;height:44px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center}
+.x:hover{background:var(--mist)}
+.x svg{width:22px;height:22px}
+.steps{display:flex;gap:6px;padding:18px 28px 0;list-style:none;margin:0}
+.steps li{flex:1;font-size:12px;color:var(--ink-3);padding-top:10px;border-top:3px solid var(--line);transition:border-color .3s,color .3s}
+.steps li.is-on{border-color:var(--asagi);color:var(--ai);font-weight:700}
+.dlg-body{padding:24px 28px 8px}
+.dlg-body fieldset{border:0;margin:0;padding:0}
+.dlg-body legend{font-weight:700;color:var(--ai);margin-bottom:12px;font-size:15px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick label{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14.5px;cursor:pointer;transition:border-color .2s,background .2s;line-height:1.5}
+.pick label::before{content:"";flex:none;width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink-3);transition:background .2s,border-color .2s}
+.pick input:checked+label{border-color:var(--ai);background:var(--mist)}
+.pick input:checked+label::before{background:var(--ai) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;border-color:var(--ai)}
+.pick input:focus-visible+label{outline:3px solid var(--asagi);outline-offset:2px}
+.field .req{font-size:11px;color:#fff;background:#B6414B;padding:1px 6px;border-radius:3px;margin-left:8px;font-weight:500;vertical-align:1px}
+.field textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;resize:vertical}
+.field .err{display:none;color:#B6414B;font-size:13px;margin-top:6px}
+.field.is-err input,.field.is-err textarea{border-color:#B6414B}
+.field.is-err .err{display:block}
+.form-err{display:none;color:#B6414B;font-size:13.5px;margin:-8px 0 18px}
+.form-err.is-show{display:block}
+.confirm{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:12px}
+.confirm th,.confirm td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.confirm th{width:8em;color:var(--ai)}
+.dlg-foot{display:flex;justify-content:space-between;gap:12px;padding:16px 28px 26px}
+.dlg-foot .btn{min-height:50px}
+.done{text-align:center;padding:48px 28px 56px}
+.done svg{width:72px;height:72px;color:var(--asagi);margin:0 auto 20px}
+.done svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .7s .2s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-family:var(--mincho);color:var(--ai);font-size:22px;margin:0 0 12px}
+.done p{margin:0 0 28px;color:var(--ink-2);font-size:15px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+  .gnav,.h-tel{display:none}
+  .header .btn.h-cta{display:none}
+  .menu-btn{display:block}
+}
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto auto}
+  .hero-media{order:-1;height:64svh;min-height:420px;clip-path:none}
+  .hero-media::after{background:linear-gradient(0deg,rgba(27,47,78,1),rgba(27,47,78,.1) 50%,rgba(18,33,57,.45))}
+  .hero-copy{padding:0 var(--pad) 48px;margin-top:-140px;flex-direction:column;justify-content:flex-start}
+  .hero-title{order:-1;margin-bottom:24px;writing-mode:horizontal-tb;white-space:normal;font-size:clamp(34px,8vw,52px);line-height:1.45;letter-spacing:.1em}
+  .hero-title .ln:nth-child(2){padding-top:0;padding-left:1em}
+  .hero-title .ln>span{transform:translateY(105%)}
+  .hero-side{max-width:560px;justify-content:flex-start}
+  .hero-side .btn{white-space:normal}
+  .hero-side .btns{flex-direction:row;flex-wrap:wrap}
+  .hero-cap{top:calc(var(--header) + 12px);bottom:auto;right:var(--pad)}
+  .hero-cap p{display:none}
+  .hero-bar{position:relative;grid-template-columns:1fr}
+  .hero-bar ul{grid-column:1}
+  .scroll-cue{display:none}
+  .sec-head{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .str,.str:nth-child(even){grid-template-columns:1fr}
+  .str:nth-child(even) .str-ph{order:0}
+  .track{overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad));padding:0 var(--pad) 8px}
+  .track::-webkit-scrollbar{display:none}
+  .track ol{min-width:860px}
+  .panel-wrap{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+  .svc,.svc:not(:nth-child(3n+1)){padding:32px 24px 36px 0;border-left:0}
+  .svc:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+  .svc.main{grid-column:1/-1;grid-template-columns:1fr;padding-right:0}
+  .svc.main ~ .svc:nth-child(even){padding-left:0;border-left:0}
+  .svc.main ~ .svc:nth-child(odd){padding-left:24px;border-left:1px solid var(--line)}
+  .net{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr 1fr}
+  .case.feature{grid-column:1/-1}
+  .sim{grid-template-columns:1fr}
+  .sim-form{position:static}
+  .news-grid{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none}
+  .tabs button{flex:none;gap:10px}
+  .co{grid-template-columns:1fr}
+  .cta .wrap{grid-template-columns:1fr}
+  .footer .top{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  :root{--header:64px}
+  body{font-size:15px}
+  .logo b{font-size:18px}
+  .logo svg{width:32px;height:32px}
+  .hero-bar ul{grid-template-columns:1fr}
+  .hero-bar li{border-left:0;border-top:1px solid var(--line);padding:16px var(--pad)}
+  .hero-bar li:first-child{border-top:0}
+  .hero-side .btns .btn{flex:1 1 100%}
+  .notice .wrap{flex-wrap:wrap;gap:6px 14px;padding-top:14px;padding-bottom:14px}
+  .notice a{white-space:normal;flex:1 1 100%;order:3}
+  .notice .more{display:none}
+  .stat{padding:22px 14px 20px}
+  .stat:nth-child(odd){padding-left:0}
+  .svc-grid{grid-template-columns:1fr}
+  .svc,.svc:not(:nth-child(3n+1)),.svc:nth-child(even),.svc.main ~ .svc:nth-child(odd){padding:28px 0 30px;border-left:0}
+  .cases{grid-template-columns:1fr}
+  .case.feature{grid-template-columns:1fr;padding:16px}
+  .net-info dl{grid-template-columns:repeat(3,1fr)}
+  .net-info dd{font-size:24px}
+  .gantt li{grid-template-columns:1fr;gap:6px}
+  .months{grid-template-columns:1fr}
+  .months div:first-child{display:none}
+  .news-list a{grid-template-columns:auto auto 1fr;gap:6px 12px}
+  .news-list .ttl{grid-column:1/-1}
+  .news-list .cat{padding:2px 10px}
+  .news-list svg{display:none}
+  .co-table th{width:6.5em}
+  .pick{grid-template-columns:1fr}
+  .faq summary{padding:18px;grid-template-columns:30px 1fr 22px}
+  .faq .ans{padding:0 18px 20px;grid-template-columns:30px 1fr}
+  .dlg-head,.dlg-body,.dlg-foot,.steps{padding-left:20px;padding-right:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+  .hero-media{clip-path:none}
+  .hero-title .ln>span{transform:none}
+  .hero-side{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<div class="progress" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="header-in">
+    <a class="logo" href="#top" aria-label="協同組合アジア トップへ">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 26c4-9 8-13 12-13s8 4 12 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 26c2.5-5 4.8-7.2 7-7.2s4.5 2.2 7 7.2" fill="none" stroke="#2A97A8" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="9.5" r="2.2" fill="#2A97A8"/></svg>
+      <span><b>協同組合アジア</b><small>監理支援機関・登録支援機関</small></span>
+    </a>
+    <nav class="gnav" aria-label="グローバルナビゲーション">
+      <a href="#strength">組合の強み</a>
+      <a href="#pathway">育成就労の3年間</a>
+      <a href="#service">事業内容</a>
+      <a href="#cases">導入事例</a>
+      <a href="#news">お知らせ</a>
+      <a href="#company">組合概要</a>
+    </nav>
+    <a class="h-tel" href="tel:0520000000"><b>052-000-0000</b><small>平日 9:00–18:00</small></a>
+    <button class="btn btn-primary h-cta" type="button" data-open-contact>相談を予約する</button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="モバイルメニュー">
+  <a class="dl" href="#strength">組合の強み</a>
+  <a class="dl" href="#pathway">育成就労の3年間</a>
+  <a class="dl" href="#service">事業内容</a>
+  <a class="dl" href="#cases">導入事例</a>
+  <a class="dl" href="#simulator">受入れスケジュール</a>
+  <a class="dl" href="#news">お知らせ</a>
+  <a class="dl" href="#company">組合概要</a>
+  <button class="btn btn-primary" type="button" data-open-contact>相談を予約する</button>
+  <a class="tel" href="tel:0520000000">052-000-0000</a>
+</nav>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" aria-label="メインビジュアル">
+  <div class="hero-copy">
+    <div class="hero-side">
+      <p class="role">育成就労制度 監理支援機関<br>特定技能 登録支援機関</p>
+      <p class="lead">外国人材の受入れは、採用で終わりではありません。入国前の日本語教育から、育成就労の3年間、特定技能への移行まで。中堅企業の現場に、同じ担当者が寄り添い続けます。</p>
+      <div class="btns">
+        <button class="btn btn-primary" type="button" data-open-contact>無料で相談する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn btn-ghost" href="#pathway">育成就労の3年間を見る</a>
+      </div>
+    </div>
+    <h1 class="hero-title"><span class="ln"><span>ともに働き、</span></span><span class="ln"><span>ともに育つ。</span></span></h1>
+  </div>
+
+  <div class="hero-media" aria-roledescription="スライドショー">
+    <figure class="slide ph is-active" style="--o:60% 40%" data-cap="金属加工の現場で、班長から段取りを学ぶ育成就労2年目の社員">
+      <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2000&q=80" alt="工場で機械を操作しながら指導を受ける従業員" fetchpriority="high">
+    </figure>
+    <figure class="slide ph ph-alt" style="--o:40% 50%" data-cap="建設現場の朝礼。安全指示は通訳担当が母国語でも補足します">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=80" alt="建設現場で打ち合わせをする作業員" loading="lazy">
+    </figure>
+    <figure class="slide ph" style="--o:50% 30%" data-cap="受入企業のご担当者と、毎月の定期面談の内容を共有">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=80" alt="会議室で打ち合わせをするチーム" loading="lazy">
+    </figure>
+    <div class="hero-cap">
+      <p id="heroCap" aria-live="polite"></p>
+      <div class="dots" role="tablist" aria-label="スライドの切り替え"></div>
+    </div>
+  </div>
+
+  <div class="hero-bar">
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><b>監理支援機関 許可</b>育成就労の監理支援に対応</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H8l-4 4V5z"/><path d="M8 10h8M8 13h5"/></svg><span><b>6言語で常時対応</b>専任の母国語スタッフが在籍</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19h16"/><path d="M6 16V9M11 16V5M16 16v-4M20 16V8"/></svg><span><b>3年後の定着率 94%</b>特定技能への移行まで支援</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= NOTICE ================= -->
+<div class="notice" aria-label="最新のお知らせ">
+  <div class="wrap">
+    <span class="tag">重要</span>
+    <time datetime="2026-12-01">2026.12.01</time>
+    <a href="#news">年末年始の休業期間と、休業中の緊急連絡先のご案内</a>
+    <a class="more" href="#news">お知らせ一覧</a>
+  </div>
+</div>
+
+<!-- ================= STRENGTH ================= -->
+<section class="sec" id="strength" aria-labelledby="strength-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">組合の強み</p>
+      <h2 class="h2" id="strength-h">人が辞めない受入れには、<br>理由があります。</h2>
+      <p class="desc">私たちが大切にしているのは、書類を整えることと同じくらい、現場で起きている小さな違和感に早く気づくことです。受入企業186社との20年の経験から生まれた、3つの約束をご紹介します。</p>
+    </div>
+
+    <dl class="stats" aria-label="協同組合アジアの実績">
+      <div class="stat"><dt>受入企業</dt><dd><span data-count="186">0</span><small>社</small></dd><p>製造・建設・介護・食品ほか</p></div>
+      <div class="stat"><dt>在籍する外国人材</dt><dd><span data-count="1240" data-sep>0</span><small>名</small></dd><p>育成就労・特定技能・技能実習</p></div>
+      <div class="stat"><dt>母国語で対応できる言語</dt><dd><span data-count="6">0</span><small>言語</small></dd><p>専任スタッフ14名が在籍</p></div>
+      <div class="stat"><dt>3年後の定着率</dt><dd><span data-count="94">0</span><small>%</small></dd><p>2023〜2025年度 入国者の平均</p></div>
+    </dl>
+
+    <div class="strengths">
+      <article class="str">
+        <div class="ph str-ph"><img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1400&q=80" alt="面談でうなずきながら話を聞くスタッフ" loading="lazy"></div>
+        <div>
+          <h3>毎月の面談は、<br>本人の母国語で。</h3>
+          <p>困りごとは、日本語ではなかなか言葉になりません。定期訪問では母国語スタッフが本人と面談し、職場・生活・体調の変化を記録。気になる点は、その日のうちに受入企業のご担当者へ共有します。</p>
+          <ul>
+            <li>面談記録はオンラインでいつでも確認できます</li>
+            <li>24時間対応の多言語相談窓口を設けています</li>
+          </ul>
+          <div class="lang-row" aria-label="対応言語"><span>ベトナム語</span><span>タガログ語</span><span>インドネシア語</span><span>ミャンマー語</span><span>ネパール語</span><span>英語</span></div>
+        </div>
+      </article>
+      <article class="str">
+        <div class="ph ph-alt str-ph"><img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1400&q=80" alt="書類を見ながら打ち合わせをする担当者" loading="lazy"></div>
+        <div>
+          <h3>育成就労計画の作成から、<br>申請まで一緒に。</h3>
+          <p>育成就労計画の認定申請、在留資格の手続き、定期報告。制度が変わり、受入企業が準備する書類も変わりました。担当者が必要書類を一覧にし、作成のお手伝いから提出前の確認まで伴走します。</p>
+          <ul>
+            <li>転籍制限期間や日本語教育の計画も、業務内容に合わせてご提案します</li>
+            <li>外国人育成就労機構の実地検査にも立ち会います</li>
+          </ul>
+        </div>
+      </article>
+      <article class="str">
+        <div class="ph str-ph"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1400&q=80" alt="作業服で工場に立つ従業員" loading="lazy"></div>
+        <div>
+          <h3>3年で終わらない、<br>長く働ける育成を。</h3>
+          <p>育成就労の目標は、3年間で特定技能1号の水準に育つことです。技能検定と日本語試験の対策を年次ごとに組み込み、修了後は登録支援機関として特定技能の支援を引き継ぎます。担当者は変わりません。</p>
+          <ul>
+            <li>技能検定・日本語試験の受験対策講座を組合で開講しています</li>
+            <li>特定技能への移行手続きも、同じ窓口でご相談いただけます</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PATHWAY ================= -->
+<section class="sec path-sec on-dark" id="pathway" aria-labelledby="path-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">育成就労の3年間</p>
+      <h2 class="h2" id="path-h">入国前から特定技能まで、<br>ひとつの道のりとして。</h2>
+      <p class="desc">各段階で、組合が行うことと受入企業にお願いすることを整理しました。段階を選ぶと、内容が切り替わります。</p>
+    </div>
+
+    <div class="track">
+      <ol role="tablist" aria-label="育成就労の段階">
+        <li><button role="tab" aria-selected="true" aria-controls="pathPanel" id="pt0"><span class="node">1</span><span class="when">入国の約6か月前</span><span class="what">面接・入国前準備</span></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="pathPanel" id="pt1" tabindex="-1"><span class="node">2</span><span class="when">入国後1か月</span><span class="what">入国後講習</span></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="pathPanel" id="pt2" tabindex="-1"><span class="node">3</span><span class="when">1年目</span><span class="what">配属・基礎の育成</span></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="pathPanel" id="pt3" tabindex="-1"><span class="node">4</span><span class="when">2年目</span><span class="what">業務の幅を広げる</span></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="pathPanel" id="pt4" tabindex="-1"><span class="node">5</span><span class="when">3年目</span><span class="what">修了試験に向けて</span></button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="pathPanel" id="pt5" tabindex="-1"><span class="node">6</span><span class="when">4年目以降</span><span class="what">特定技能1号へ</span></button></li>
+      </ol>
+      <div class="fill" aria-hidden="true"></div>
+    </div>
+
+    <div class="panel-wrap" id="pathPanel" role="tabpanel" aria-labelledby="pt0" aria-live="polite"></div>
+
+    <div class="path-nav">
+      <p class="note">※ 本人意向による転籍の要件（就労期間・技能・日本語の水準）は分野ごとに定められています。詳細は担当者にご確認ください。</p>
+      <div class="ctrl">
+        <button class="round" type="button" id="pathPrev" aria-label="前の段階"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="round" type="button" id="pathNext" aria-label="次の段階"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICE ================= -->
+<section class="sec" id="service" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">事業内容</p>
+      <h2 class="h2" id="svc-h">受入れに必要なことを、<br>ひとつの窓口で。</h2>
+      <p class="desc">制度ごとに窓口が分かれると、情報が途切れます。協同組合アジアでは、育成就労・特定技能・経過措置中の技能実習まで、同じ担当者がお受けします。</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc main">
+        <div>
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+          <h3>育成就労の監理支援</h3>
+          <p class="sub">監理支援機関として</p>
+          <p>送出機関の選定、面接の同行、育成就労計画の作成支援、入国後講習、定期監査、訪問指導まで。3年間の育成を、受入企業と同じ目線で計画し、実行します。</p>
+        </div>
+        <div class="ph ph-light"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80" alt="作業手順を確認する技術者" loading="lazy"></div>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.6 3.2-5.5 6-5.5s5.2 1.9 6 5.5"/><path d="M16 5.5a3 3 0 010 5.5M18 14.8c1.5.7 2.6 2.4 3 5.2"/></svg></div>
+        <h3>特定技能の登録支援</h3>
+        <p class="sub">登録支援機関として</p>
+        <p>支援計画の作成、生活オリエンテーション、定期面談、各種届出を代行します。育成就労からの移行もそのまま引き継ぎます。</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>技能実習の監理</h3>
+        <p class="sub">経過措置期間中の対応</p>
+        <p>現在在籍している技能実習生の監理を、修了まで責任を持って継続します。育成就労・特定技能への切り替えのご相談も承ります。</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h9v7H7l-3 3V5z"/><path d="M13 9h7v9l-3-3h-4"/></svg></div>
+        <h3>通訳・翻訳</h3>
+        <p class="sub">6言語の専任スタッフ</p>
+        <p>就業規則、安全マニュアル、社内掲示物の翻訳から、面談や健康診断の同行通訳まで対応します。</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9v5c0 1.5 2.2 3 5 3s5-1.5 5-3V9"/></svg></div>
+        <h3>日本語教育・試験対策</h3>
+        <p class="sub">入国前から修了まで</p>
+        <p>送出国の提携校と連携した入国前教育、入国後のオンライン講座、技能検定・日本語試験の対策講座を行います。</p>
+      </article>
+      <article class="svc">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11l8-7 8 7v9H4v-9z"/><path d="M10 20v-5h4v5"/></svg></div>
+        <h3>生活の立ち上げ支援</h3>
+        <p class="sub">住まい・口座・通信</p>
+        <p>住居探し、銀行口座の開設、携帯電話の契約、役所の手続き、ごみ出しのルールまで、暮らしの最初の一歩を支えます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NETWORK ================= -->
+<section class="sec net-sec" id="network" aria-labelledby="net-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">送出国とのネットワーク</p>
+      <h2 class="h2" id="net-h">6か国の送出機関と、<br>直接つながっています。</h2>
+      <p class="desc">現地の送出機関や日本語学校を、担当者が毎年訪問して確認しています。国を選ぶと、在籍人数と提携状況が表示されます。</p>
+    </div>
+    <div class="net">
+      <div class="net-map">
+        <svg viewBox="0 0 620 440" role="group" aria-label="送出国と日本を結ぶ図">
+          <defs>
+            <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#D6DFE4"/></pattern>
+          </defs>
+          <rect width="620" height="440" fill="url(#dots)" rx="8"/>
+          <g id="arcs"></g>
+          <g class="jp" transform="translate(530 120)">
+            <circle class="pulse" r="16"/>
+            <circle r="11"/>
+            <text x="0" y="-22" text-anchor="middle">日本</text>
+            <text x="0" y="40" text-anchor="middle" style="font-size:11px;font-weight:500;fill:#4D5863;font-family:var(--gothic)">名古屋・協同組合アジア</text>
+          </g>
+          <g id="ctries"></g>
+        </svg>
+      </div>
+      <div class="net-info" aria-live="polite">
+        <h3 id="netName">ベトナム</h3>
+        <p class="en" id="netEn">Viet Nam</p>
+        <dl>
+          <div><dt>在籍人数</dt><dd><span id="netNum">412</span><small>名</small></dd></div>
+          <div><dt>提携送出機関</dt><dd><span id="netAg">5</span><small>機関</small></dd></div>
+          <div><dt>母国語スタッフ</dt><dd><span id="netSt">4</span><small>名</small></dd></div>
+        </dl>
+        <p id="netTxt"></p>
+        <div class="chips" id="netChips" aria-label="国を選択"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASES ================= -->
+<section class="sec" id="cases" aria-labelledby="cases-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">導入事例</p>
+      <h2 class="h2" id="cases-h">受入企業の声</h2>
+      <p class="desc">業種も規模もさまざまな中堅企業に、外国人材の受入れをご活用いただいています。導入のきっかけと、その後の変化をうかがいました。</p>
+    </div>
+    <div class="filter" role="group" aria-label="業種で絞り込む">
+      <button type="button" aria-pressed="true" data-f="all">すべて</button>
+      <button type="button" aria-pressed="false" data-f="mfg">製造</button>
+      <button type="button" aria-pressed="false" data-f="con">建設</button>
+      <button type="button" aria-pressed="false" data-f="care">介護</button>
+      <button type="button" aria-pressed="false" data-f="food">食品製造</button>
+    </div>
+    <div class="cases" id="caseList">
+      <a class="case feature" href="#cases" data-cat="mfg" style="view-transition-name:c1">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1400&q=80" alt="金属加工工場のライン" loading="lazy"></div>
+        <div>
+          <div class="meta"><span class="ind">製造</span><span>従業員 280名</span><span>育成就労 12名</span></div>
+          <h3>母国語の面談記録で、離職の兆しに早く気づけるようになりました</h3>
+          <p>以前は、退職の相談が突然届くことがありました。面談記録を毎月共有してもらうようになってから、寮の人間関係や家族の事情など、現場では見えなかったことにも先回りして対応できています。</p>
+          <blockquote>「3年目の社員が、後輩の指導役を任せられるまでに育ちました」</blockquote>
+          <p class="company">東海精密工業株式会社　製造部 部長</p>
+        </div>
+      </a>
+      <a class="case" href="#cases" data-cat="con" style="view-transition-name:c2">
+        <div class="ph ph-alt"><img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80" alt="建設現場の足場" loading="lazy"></div>
+        <div class="meta"><span class="ind">建設</span><span>従業員 95名</span><span>特定技能 6名</span></div>
+        <h3>安全教育の翻訳と現場同行で、ヒヤリハットが半分に</h3>
+        <p>安全マニュアルを3言語に翻訳し、朝礼の要点を母国語で補足する仕組みを一緒に作りました。</p>
+        <p class="company">三河建設工業株式会社</p>
+      </a>
+      <a class="case" href="#cases" data-cat="care" style="view-transition-name:c3">
+        <div class="ph ph-light"><img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1000&q=80" alt="介護施設で利用者に寄り添うスタッフ" loading="lazy"></div>
+        <div class="meta"><span class="ind">介護</span><span>2施設</span><span>育成就労 8名</span></div>
+        <h3>介護記録の日本語を、入国前から学んでもらえたことが大きかった</h3>
+        <p>提携校の入国前教育に施設の記録様式を取り入れ、配属初日から記録の補助を任せられました。</p>
+        <p class="company">社会福祉法人 やすらぎ会</p>
+      </a>
+      <a class="case" href="#cases" data-cat="food" style="view-transition-name:c4">
+        <div class="ph"><img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1000&q=80" alt="食品工場の製造ライン" loading="lazy"></div>
+        <div class="meta"><span class="ind">食品製造</span><span>従業員 410名</span><span>育成就労 20名</span></div>
+        <h3>3交代制のシフトでも、生活面の相談に夜間も対応してもらえる安心感</h3>
+        <p>24時間の多言語窓口があることで、夜勤明けの体調不良や急な通院にも落ち着いて対応できています。</p>
+        <p class="company">中部フーズ株式会社</p>
+      </a>
+      <a class="case" href="#cases" data-cat="mfg" style="view-transition-name:c5">
+        <div class="ph ph-alt"><img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=1000&q=80" alt="倉庫で作業する従業員" loading="lazy"></div>
+        <div class="meta"><span class="ind">製造</span><span>従業員 150名</span><span>特定技能 9名</span></div>
+        <h3>技能実習から特定技能へ。同じ担当者だから、移行がスムーズでした</h3>
+        <p>修了の1年前から試験対策と書類準備を進め、9名全員がそのまま特定技能1号へ移行しました。</p>
+        <p class="company">岐阜樹脂化成株式会社</p>
+      </a>
+    </div>
+    <div class="more-row"><a class="btn btn-line" href="#cases">導入事例をもっと見る</a></div>
+  </div>
+</section>
+
+<!-- ================= SIMULATOR ================= -->
+<section class="sec sim-sec" id="simulator" aria-labelledby="sim-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">受入れスケジュールの目安</p>
+      <h2 class="h2" id="sim-h">いつ面接すれば、<br>いつ配属できるのか。</h2>
+      <p class="desc">面接の時期と送出国を選ぶと、配属までのおおよそのスケジュールを表示します。社内の採用計画づくりにお役立てください。</p>
+    </div>
+    <div class="sim">
+      <form class="sim-form" id="simForm" onsubmit="return false">
+        <div class="field">
+          <label for="simMonth">面接を行う月</label>
+          <select id="simMonth"></select>
+        </div>
+        <div class="field">
+          <span class="lbl" id="simCountryL">送出国</span>
+          <div class="seg" role="radiogroup" aria-labelledby="simCountryL">
+            <input type="radio" name="sc" id="sc1" value="vn" checked><label for="sc1">ベトナム</label>
+            <input type="radio" name="sc" id="sc2" value="ph"><label for="sc2">フィリピン</label>
+            <input type="radio" name="sc" id="sc3" value="id"><label for="sc3">インドネシア</label>
+            <input type="radio" name="sc" id="sc4" value="mm"><label for="sc4">ミャンマー</label>
+            <input type="radio" name="sc" id="sc5" value="np"><label for="sc5">ネパール</label>
+            <input type="radio" name="sc" id="sc6" value="kh"><label for="sc6">カンボジア</label>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="simTypeL">受入れの区分</span>
+          <div class="seg" role="radiogroup" aria-labelledby="simTypeL" style="grid-template-columns:1fr 1fr">
+            <input type="radio" name="st" id="st1" value="ik" checked><label for="st1">育成就労</label>
+            <input type="radio" name="st" id="st2" value="tk"><label for="st2">特定技能（海外から）</label>
+          </div>
+        </div>
+        <p class="hint">期間は当組合の過去の実績にもとづく目安です。審査期間や現地の手続き状況によって前後します。</p>
+      </form>
+      <div class="sim-out" aria-live="polite">
+        <div class="arrive"><span>配属の目安</span><b id="simArrive">—</b><span id="simDur"></span></div>
+        <ul class="gantt" id="gantt"></ul>
+        <div class="months" aria-hidden="true"><div></div><div id="monthAxis"></div></div>
+        <div class="legend">
+          <span><i style="background:var(--asagi)"></i>組合が行う手続き</span>
+          <span><i style="background:var(--ai)"></i>受入企業と組合で行うこと</span>
+          <span><i style="background:#8DA2B8"></i>行政の審査</span>
+          <span><i style="background:repeating-linear-gradient(135deg,#C4D3DE 0 4px,#DCE6ED 4px 8px)"></i>送出国での手続き</span>
+        </div>
+        <p class="disc">※ フィリピンからの受入れでは、MWO（移住労働者事務所）での手続きが加わるため、期間が長くなる傾向があります。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="sec" id="news" aria-labelledby="news-h" style="padding-top:clamp(64px,8vw,110px)">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">お知らせ</p>
+      <h2 class="h2" id="news-h">お知らせ・セミナー情報</h2>
+    </div>
+    <div class="news-grid">
+      <div class="tabs" role="tablist" aria-label="お知らせのカテゴリ">
+        <button role="tab" aria-selected="true" data-n="all">すべて<span>6</span></button>
+        <button role="tab" aria-selected="false" data-n="sys" tabindex="-1">制度情報<span>2</span></button>
+        <button role="tab" aria-selected="false" data-n="sem" tabindex="-1">セミナー<span>2</span></button>
+        <button role="tab" aria-selected="false" data-n="info" tabindex="-1">組合からのお知らせ<span>2</span></button>
+      </div>
+      <ul class="news-list" id="newsList">
+        <li data-n="info"><a href="#news"><time datetime="2026-12-01">2026.12.01</time><span class="cat">お知らせ</span><span class="ttl">年末年始の休業期間と、休業中の緊急連絡先のご案内</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-n="sem"><a href="#news"><time datetime="2026-11-20">2026.11.20</time><span class="cat c-sem">セミナー</span><span class="ttl">【1月開催】受入企業向け「育成就労計画のつくり方」実務セミナー（オンライン）</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-n="sys"><a href="#news"><time datetime="2026-11-05">2026.11.05</time><span class="cat c-sys">制度情報</span><span class="ttl">育成就労における本人意向の転籍について、分野ごとの要件をまとめました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-n="info"><a href="#news"><time datetime="2026-10-15">2026.10.15</time><span class="cat">お知らせ</span><span class="ttl">ネパール語の相談窓口を開設しました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-n="sys"><a href="#news"><time datetime="2026-09-01">2026.09.01</time><span class="cat c-sys">制度情報</span><span class="ttl">育成就労計画の認定申請に必要な書類の一覧を更新しました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a></li>
+        <li data-n="sem"><a href="#news"><time datetime="2026-08-20">2026.08.20</time><span class="cat c-sem">セミナー</span><span class="ttl">【開催報告】特定技能への移行準備セミナーに42社にご参加いただきました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPANY ================= -->
+<section class="sec" id="company" aria-labelledby="co-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">組合概要</p>
+      <h2 class="h2" id="co-h">組合概要</h2>
+    </div>
+    <div class="co">
+      <table class="co-table">
+        <tr><th scope="row">名称</th><td>協同組合アジア</td></tr>
+        <tr><th scope="row">設立</th><td>2006年4月</td></tr>
+        <tr><th scope="row">代表理事</th><td>山本 誠一</td></tr>
+        <tr><th scope="row">所在地</th><td>〒460-0000<br>愛知県名古屋市中区○○ 1-2-3 アジアビル5階</td></tr>
+        <tr><th scope="row">許可・登録</th><td>監理支援機関 許可番号 ○○○○○○<br>登録支援機関 登録番号 ○○登-○○○○○○</td></tr>
+        <tr><th scope="row">組合員数</th><td>186社（2026年11月現在）</td></tr>
+        <tr><th scope="row">事業内容</th><td>育成就労の監理支援事業、特定技能外国人の支援、技能実習の監理（経過措置）、通訳・翻訳、日本語教育、組合員の福利厚生に関する事業</td></tr>
+        <tr><th scope="row">職員数</th><td>32名（うち母国語スタッフ14名）</td></tr>
+      </table>
+      <div class="msg">
+        <div class="ph ph-alt"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80" alt="握手を交わす2人" loading="lazy"></div>
+        <h3>地域の会社が、地域で長く人を育てられるように。</h3>
+        <p>私たちは2006年、東海地方の中小製造業6社が集まって設立した組合です。人手不足に悩む会社と、日本で力を試したい若者。その両方が「来てよかった」と思える受入れを、20年かけて積み重ねてきました。</p>
+        <p>制度が育成就労へと変わり、外国人材は「育てて、ともに働く仲間」として迎える時代になりました。これからも、現場の声にいちばん近い組合であり続けます。</p>
+        <p class="sign"><small>協同組合アジア 代表理事</small>山本 誠一</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec faq-sec" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">よくあるご質問</p>
+      <h2 class="h2" id="faq-h">はじめての受入れで、<br>よくいただくご質問</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><span class="q">Q</span>育成就労と特定技能は、どちらを選べばよいですか？<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="a">A</span><p>未経験の方を3年かけて育てたい場合は育成就労、すでに一定の技能と日本語力がある方をすぐに戦力として迎えたい場合は特定技能が向いています。業務内容と採用計画をうかがったうえで、どちらが合うかご提案します。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>受入れにかかる費用はどのくらいですか？<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="a">A</span><p>組合の入会金・賦課金、送出機関への費用、入国前後の講習費、渡航費などがかかります。国や人数によって異なるため、ご相談の際に項目ごとのお見積りをお出しします。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>本人の希望で転籍されてしまうことはありますか？<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="a">A</span><p>育成就労では、分野ごとに定められた就労期間を経過し、技能と日本語の要件を満たすと、本人の意向による転籍が認められます。定期面談で不安や不満に早く気づき、職場環境の改善をご一緒することで、定着につなげています。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>現在いる技能実習生はどうなりますか？<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="a">A</span><p>経過措置により、在籍中の技能実習生は現在の計画にもとづいて実習を続けることができます。当組合が修了まで監理を継続し、その後の特定技能への移行もご相談いただけます。</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>組合の区域外の会社でも相談できますか？<span class="pm" aria-hidden="true"></span></summary>
+        <div class="ans"><span class="a">A</span><p>愛知・岐阜・三重・静岡の企業様を中心にご支援しています。その他の地域についても、まずはお気軽にお問い合わせください。</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta" aria-labelledby="cta-h">
+  <div class="ph"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=2000&q=80" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div>
+      <h2 id="cta-h">はじめての受入れも、<br>制度の切り替えも。</h2>
+      <p>「何から準備すればいいのか分からない」という段階からご相談ください。担当者が貴社に伺い、業務内容と採用計画をおうかがいしたうえで、受入れの進め方をご提案します。ご相談は無料です。</p>
+    </div>
+    <div class="cta-box">
+      <button class="btn btn-primary" type="button" data-open-contact>相談を予約する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <a class="cta-tel" href="tel:0520000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span><b>052-000-0000</b><small>受付時間 平日 9:00–18:00</small></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="#top" aria-label="協同組合アジア トップへ">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 26c4-9 8-13 12-13s8 4 12 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 26c2.5-5 4.8-7.2 7-7.2s4.5 2.2 7 7.2" fill="none" stroke="#2A97A8" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="9.5" r="2.2" fill="#2A97A8"/></svg>
+          <span><b>協同組合アジア</b><small>監理支援機関・登録支援機関</small></span>
+        </a>
+        <address>〒460-0000 愛知県名古屋市中区○○ 1-2-3 アジアビル5階<br>TEL 052-000-0000　FAX 052-000-0001</address>
+      </div>
+      <nav class="fnav" aria-label="フッターナビゲーション">
+        <div><h3>組合について</h3><ul><li><a href="#strength">組合の強み</a></li><li><a href="#company">組合概要</a></li><li><a href="#network">送出国とのネットワーク</a></li></ul></div>
+        <div><h3>事業内容</h3><ul><li><a href="#pathway">育成就労の3年間</a></li><li><a href="#service">特定技能の登録支援</a></li><li><a href="#service">通訳・翻訳</a></li><li><a href="#simulator">受入れスケジュール</a></li></ul></div>
+        <div><h3>情報</h3><ul><li><a href="#cases">導入事例</a></li><li><a href="#news">お知らせ</a></li><li><a href="#faq">よくあるご質問</a></li><li><a href="#" data-open-contact>お問い合わせ</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="bottom">
+      <div><a href="#">プライバシーポリシー</a><a href="#">サイトのご利用について</a></div>
+      <small>© 2026 協同組合アジア</small>
+    </div>
+  </div>
+</footer>
+<button class="to-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg></button>
+
+<!-- ================= CONTACT DIALOG ================= -->
+<dialog class="contact" id="contact" aria-labelledby="dlg-h">
+  <div class="dlg-head"><h2 id="dlg-h">相談を予約する</h2><button class="x" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <form id="cform" novalidate>
+    <ol class="steps" aria-label="入力の進み具合"><li class="is-on">ご相談内容</li><li>ご連絡先</li><li>内容の確認</li></ol>
+    <div class="dlg-body">
+      <div data-step="0">
+        <fieldset>
+          <legend>ご相談になりたいこと（複数選択できます）</legend>
+          <div class="pick">
+            <input type="checkbox" id="k1" name="kind" value="育成就労で受け入れたい"><label for="k1">育成就労で受け入れたい</label>
+            <input type="checkbox" id="k2" name="kind" value="特定技能で受け入れたい"><label for="k2">特定技能で受け入れたい</label>
+            <input type="checkbox" id="k3" name="kind" value="技能実習生の今後について"><label for="k3">技能実習生の今後について</label>
+            <input type="checkbox" id="k4" name="kind" value="監理団体の変更を考えている"><label for="k4">いまの組合からの変更を考えている</label>
+            <input type="checkbox" id="k5" name="kind" value="費用を知りたい"><label for="k5">費用を知りたい</label>
+            <input type="checkbox" id="k6" name="kind" value="その他"><label for="k6">その他</label>
+          </div>
+        </fieldset>
+        <p class="form-err" id="kindErr">ご相談になりたいことを1つ以上選んでください。</p>
+        <div class="field"><label for="f-memo">詳しい内容（任意）</label><textarea id="f-memo" placeholder="例：来年の秋に、製造ラインで3名ほど受け入れたい"></textarea></div>
+      </div>
+      <div data-step="1" hidden>
+        <div class="field"><label for="f-co">会社名<span class="req">必須</span></label><input id="f-co" autocomplete="organization" required><p class="err">会社名を入力してください。</p></div>
+        <div class="field"><label for="f-nm">ご担当者名<span class="req">必須</span></label><input id="f-nm" autocomplete="name" required><p class="err">ご担当者名を入力してください。</p></div>
+        <div class="field"><label for="f-em">メールアドレス<span class="req">必須</span></label><input id="f-em" type="email" autocomplete="email" inputmode="email" required><p class="err">メールアドレスを「name@example.co.jp」の形式で入力してください。</p></div>
+        <div class="field"><label for="f-tel">電話番号（任意）</label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div data-step="2" hidden>
+        <table class="confirm" id="confirmTbl"></table>
+        <p style="font-size:13px;color:var(--ink-2);margin:0 0 8px">送信いただいた情報は、ご相談への回答のためにのみ使用します。</p>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-line" type="button" id="cBack" hidden>戻る</button>
+      <span></span>
+      <button class="btn btn-ink" type="submit" id="cNext">次へ進む</button>
+    </div>
+  </form>
+  <div class="done" id="cDone" hidden>
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21" stroke-width="2" opacity=".35"/><path d="M14 24.5l7 7 13-14"/></svg>
+    <h3>相談の予約を受け付けました</h3>
+    <p>2営業日以内に、担当者からご連絡します。<br>（このページはサンプルのため、実際には送信されません）</p>
+    <button class="btn btn-ink" type="button" data-close>閉じる</button>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* photo fallback: keep the designed gradient if an image fails */
+  $$('.ph img').forEach(img => {
+    const fail = () => img.closest('.ph').classList.add('is-broken');
+    if (img.complete && img.naturalWidth === 0 && img.src) fail();
+    img.addEventListener('error', fail, { once: true });
+  });
+
+  /* load sequence */
+  requestAnimationFrame(() => setTimeout(() => document.body.classList.add('is-loaded'), 60));
+
+  /* header, progress, to-top, current nav */
+  const header = $('#header'), bar = $('.progress'), toTop = $('.to-top');
+  const navLinks = $$('.gnav a');
+  const secs = navLinks.map(a => $(a.getAttribute('href')));
+  let ticking = false;
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    header.classList.toggle('is-solid', y > 40);
+    bar.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    toTop.classList.toggle('is-show', y > innerHeight);
+    let cur = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = i; });
+    navLinks.forEach((a, i) => a.classList.toggle('is-current', i === cur));
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  /* mobile menu */
+  const menuBtn = $('.menu-btn');
+  const setMenu = open => {
+    document.body.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  menuBtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  $$('#drawer a, #drawer button').forEach(el => el.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* hero slideshow */
+  const slides = $$('.slide'), dotsBox = $('.dots'), cap = $('#heroCap');
+  let idx = 0, timer;
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', `写真 ${i + 1}`);
+    b.innerHTML = '<i></i>';
+    b.addEventListener('click', () => go(i, true));
+    dotsBox.appendChild(b);
+  });
+  const dots = $$('button', dotsBox);
+  function go(n, user) {
+    slides[idx].classList.remove('is-active');
+    idx = (n + slides.length) % slides.length;
+    slides[idx].classList.add('is-active');
+    dots.forEach((d, i) => {
+      d.classList.remove('is-active', 'is-done');
+      d.setAttribute('aria-selected', i === idx);
+      if (i < idx) d.classList.add('is-done');
+    });
+    void dots[idx].offsetWidth;
+    dots[idx].classList.add('is-active');
+    cap.textContent = slides[idx].dataset.cap;
+    clearTimeout(timer);
+    if (!reduce) timer = setTimeout(() => go(idx + 1), 7000);
+  }
+  go(0);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!reduce) timer = setTimeout(() => go(idx + 1), 7000); });
+
+  /* subtle hero parallax */
+  if (!reduce) {
+    const media = $('.hero-media');
+    addEventListener('scroll', () => {
+      if (scrollY < innerHeight) media.style.transform = `translateY(${scrollY * .18}px)`;
+    }, { passive: true });
+  }
+
+  /* count up */
+  const fmt = (n, sep) => sep ? n.toLocaleString('ja-JP') : String(n);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count, sep = el.hasAttribute('data-sep');
+    if (reduce) { el.textContent = fmt(end, sep); return; }
+    const t0 = performance.now(), d = 1600;
+    const step = t => {
+      const p = Math.min(1, (t - t0) / d), v = Math.round(end * (1 - Math.pow(1 - p, 4)));
+      el.textContent = fmt(v, sep);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  $$('[data-count]').forEach(el => io.observe(el));
+
+  /* pathway */
+  const ic = {
+    us: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/></svg>',
+    co: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V8l6-4v16M10 20h10V10l-10-2"/></svg>'
+  };
+  const steps = [
+    { t: '面接・入国前の準備', d: '送出国の提携機関で候補者を選び、受入企業のご担当者と一緒に面接します。内定後は、育成就労計画の作成と、入国前の日本語教育が始まります。',
+      us: ['送出機関の選定と面接の日程調整・同行', '育成就労計画の作成支援と認定申請', '在留資格認定証明書の申請'], co: ['面接への参加（現地またはオンライン）', '雇用条件書・業務内容の確定', '住居や受入れ体制の準備'], g: '入国時：日本語A1相当（日本語能力試験N5等）の合格または講習受講' },
+    { t: '入国後講習', d: '入国直後の約1か月間、組合の講習施設で日本語、生活のルール、労働者としての権利と相談窓口などを学びます。',
+      us: ['日本語・生活一般・法的保護に関する講習の実施', '住民登録、口座開設、携帯電話の契約の同行', '母国語での生活オリエンテーション'], co: ['配属先の受入れ準備と指導担当者の決定', '社内ルールや安全教育資料のご提供（翻訳は組合で対応）'], g: '' },
+    { t: '配属・基礎の育成', d: '配属後は、指導担当者のもとで基本的な作業から身につけます。組合は定期的に訪問し、本人と受入企業の双方から話を聞きます。',
+      us: ['定期監査と訪問指導', '母国語スタッフによる毎月の面談', '技能検定基礎級・日本語試験の受験準備'], co: ['育成就労計画にもとづくOJT', '日本語学習の機会の確保', '労働条件の適正な管理'], g: '1年目の目標：技能検定基礎級等と、日本語A1相当の試験の受験' },
+    { t: '業務の幅を広げる', d: '基本作業に慣れたら、担当工程を増やし、後輩の手本になる段階へ。分野ごとの期間を過ぎると本人意向の転籍も可能になるため、面談で働きがいを確かめます。',
+      us: ['面談記録をもとにした職場環境の改善提案', 'キャリアの希望や家族の状況の聞き取り', '日本語学習の進み具合の確認'], co: ['担当業務の範囲を段階的に拡大', '評価や昇給の基準をわかりやすく説明'], g: '' },
+    { t: '修了試験に向けて', d: '3年間の締めくくりとして、技能検定3級等と日本語A2相当の試験を目指します。合格すれば、特定技能1号として引き続き働くことができます。',
+      us: ['技能検定・日本語試験の対策講座', '受験の申込みと当日の付き添い', '特定技能への移行書類の準備'], co: ['試験日の勤務調整', '特定技能での雇用条件の検討'], g: '修了時の目標：技能検定3級等と、日本語A2相当（日本語能力試験N4等）の合格' },
+    { t: '特定技能1号へ', d: '育成就労を修了した社員は、特定技能1号として最長5年間働けます。組合は登録支援機関として、同じ担当者が支援を引き継ぎます。',
+      us: ['在留資格変更許可の申請支援', '登録支援機関としての支援計画の作成と実施', '定期面談と各種届出の代行'], co: ['特定技能雇用契約の締結', '受入れに関する届出（組合が作成を支援）'], g: '' }
+  ];
+  const tabs = $$('.track [role=tab]'), panel = $('#pathPanel'), fill = $('.track .fill');
+  let cur = 0;
+  function showStep(n, focus) {
+    cur = Math.max(0, Math.min(steps.length - 1, n));
+    const s = steps[cur];
+    tabs.forEach((t, i) => {
+      t.setAttribute('aria-selected', i === cur);
+      t.tabIndex = i === cur ? 0 : -1;
+      t.classList.toggle('is-past', i < cur);
+    });
+    if (focus) { tabs[cur].focus(); tabs[cur].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+    const li = tabs[cur].closest('li');
+    fill.style.width = (li.offsetLeft + 28) + 'px';
+    panel.setAttribute('aria-labelledby', tabs[cur].id);
+    panel.innerHTML = `
+      <div class="panel-anim"><h3>${s.t}</h3><p>${s.d}</p>${s.g ? `<span class="goal">${s.g}</span>` : ''}</div>
+      <div class="panel-anim"><h4>${ic.us}組合が行うこと</h4><ul>${s.us.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      <div class="panel-anim"><h4>${ic.co}受入企業にお願いすること</h4><ul>${s.co.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+    $('#pathPrev').disabled = cur === 0;
+    $('#pathNext').disabled = cur === steps.length - 1;
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => showStep(i));
+    t.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); showStep(cur + 1, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showStep(cur - 1, true); }
+      if (e.key === 'Home') { e.preventDefault(); showStep(0, true); }
+      if (e.key === 'End') { e.preventDefault(); showStep(steps.length - 1, true); }
+    });
+  });
+  $('#pathPrev').addEventListener('click', () => showStep(cur - 1));
+  $('#pathNext').addEventListener('click', () => showStep(cur + 1));
+  showStep(0);
+  addEventListener('resize', () => { const li = tabs[cur].closest('li'); fill.style.width = (li.offsetLeft + 28) + 'px'; });
+
+  /* network */
+  const JP = [530, 120];
+  const C = [
+    { k: 'vn', n: 'ベトナム', en: 'Viet Nam', x: 330, y: 215, num: 412, ag: 5, st: 4, t: 'ハノイとホーチミンの提携校で、入国前に約6か月の日本語教育を行っています。製造・建設分野の受入れが中心です。' },
+    { k: 'ph', n: 'フィリピン', en: 'Philippines', x: 455, y: 255, num: 268, ag: 3, st: 3, t: 'マニラの送出機関と連携し、MWOでの手続きも組合がサポートします。介護・食品製造分野で多く活躍しています。' },
+    { k: 'id', n: 'インドネシア', en: 'Indonesia', x: 360, y: 360, num: 236, ag: 4, st: 3, t: 'ジャカルタ近郊の職業訓練校と協力し、溶接や機械加工の基礎を身につけた人材をご紹介しています。' },
+    { k: 'mm', n: 'ミャンマー', en: 'Myanmar', x: 220, y: 195, num: 158, ag: 2, st: 2, t: 'ヤンゴンの提携校で、介護分野向けの日本語と介護の基礎教育を行っています。' },
+    { k: 'np', n: 'ネパール', en: 'Nepal', x: 110, y: 135, num: 96, ag: 2, st: 1, t: '2026年にネパール語の相談窓口を開設しました。食品製造分野を中心に受入れが増えています。' },
+    { k: 'kh', n: 'カンボジア', en: 'Cambodia', x: 290, y: 280, num: 70, ag: 1, st: 1, t: 'プノンペンの送出機関と提携し、農業・建設分野の受入れを進めています。' }
+  ];
+  const NS = 'http://www.w3.org/2000/svg';
+  const arcs = $('#arcs'), ct = $('#ctries'), chipsBox = $('#netChips');
+  C.forEach((c, i) => {
+    const mx = (c.x + JP[0]) / 2, my = Math.min(c.y, JP[1]) - 70 - i * 6;
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${c.x} ${c.y} Q${mx} ${my} ${JP[0]} ${JP[1]}`);
+    p.setAttribute('class', 'arc'); p.style.animationDelay = (i * -.3) + 's';
+    arcs.appendChild(p); c.arc = p;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'ctry'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+    g.setAttribute('aria-label', c.n);
+    g.setAttribute('transform', `translate(${c.x} ${c.y})`);
+    const r = 7 + Math.sqrt(c.num) * .35;
+    g.innerHTML = `<circle class="c" r="${r.toFixed(1)}"/><text x="0" y="${-(r + 9)}" text-anchor="middle">${c.n}</text>`;
+    g.addEventListener('click', () => pick(i));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+    ct.appendChild(g); c.g = g;
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = c.n; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => pick(i));
+    chipsBox.appendChild(b); c.chip = b;
+  });
+  function tween(el, to) {
+    const from = +el.textContent || 0;
+    if (reduce) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const f = t => { const p = Math.min(1, (t - t0) / 600); el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }
+  function pick(i) {
+    C.forEach((c, j) => { const on = i === j; c.arc.classList.toggle('is-on', on); c.g.classList.toggle('is-on', on); c.chip.setAttribute('aria-pressed', on); });
+    const c = C[i];
+    $('#netName').textContent = c.n; $('#netEn').textContent = c.en; $('#netTxt').textContent = c.t;
+    tween($('#netNum'), c.num); tween($('#netAg'), c.ag); tween($('#netSt'), c.st);
+  }
+  pick(0);
+
+  /* cases filter with View Transitions */
+  const fBtns = $$('.filter button'), cases = $$('#caseList .case');
+  fBtns.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.f;
+    const apply = () => {
+      fBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      cases.forEach(c => c.hidden = !(f === 'all' || c.dataset.cat === f));
+    };
+    if (document.startViewTransition && !reduce) document.startViewTransition(apply); else apply();
+  }));
+
+  /* simulator */
+  const sel = $('#simMonth'), now = new Date(2026, 11, 1);
+  for (let i = 1; i <= 12; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const o = document.createElement('option');
+    o.value = `${d.getFullYear()}-${d.getMonth()}`;
+    o.textContent = `${d.getFullYear()}年${d.getMonth() + 1}月`;
+    if (i === 2) o.selected = true;
+    sel.appendChild(o);
+  }
+  const extra = { vn: 0, ph: 1.5, id: .5, mm: 1, np: .5, kh: .5 };
+  function plan(type, ex) {
+    if (type === 'ik') return [
+      { n: '面接・内定', s: 0, d: .5, c: 'co' },
+      { n: '育成就労計画の作成・認定申請', s: .5, d: 1, c: 'us' },
+      { n: '計画の認定審査', s: 1.5, d: 1.5, c: 'gov' },
+      { n: '在留資格認定証明書の審査', s: 3, d: 1.5, c: 'gov' },
+      { n: '送出国での出国手続き', s: 4.5, d: 1 + ex, c: 'ext' },
+      { n: '入国後講習', s: 5.5 + ex, d: 1, c: 'us' }
+    ];
+    return [
+      { n: '面接・内定', s: 0, d: .5, c: 'co' },
+      { n: '支援計画の作成・書類準備', s: .5, d: 1, c: 'us' },
+      { n: '在留資格認定証明書の審査', s: 1.5, d: 1.5, c: 'gov' },
+      { n: '送出国での出国手続き', s: 3, d: 1 + ex, c: 'ext' },
+      { n: '生活オリエンテーション', s: 4 + ex, d: .25, c: 'us' }
+    ];
+  }
+  const ym = (d) => `${d.getFullYear()}年${d.getMonth() + 1}月`;
+  function sim() {
+    const [y, m] = sel.value.split('-').map(Number);
+    const ctry = $('input[name=sc]:checked').value, type = $('input[name=st]:checked').value;
+    const rows = plan(type, extra[ctry]);
+    const end = Math.max(...rows.map(r => r.s + r.d));
+    const cols = Math.ceil(end) + 1;
+    const g = $('#gantt'), axis = $('#monthAxis');
+    g.style.setProperty('--cols', cols); axis.parentElement.style.setProperty('--cols', cols);
+    g.innerHTML = rows.map(r => {
+      const sd = new Date(y, m + Math.floor(r.s), 1), ed = new Date(y, m + Math.floor(r.s + r.d - .01), 1);
+      const range = ym(sd) === ym(ed) ? ym(sd) : `${ym(sd)}〜${ed.getMonth() + 1}月`;
+      return `<li><div class="gl"><b>${r.n}</b><small>${range}ごろ</small></div><div class="lane" style="--cols:${cols}"><span class="bar ${r.c}" style="left:${r.s / cols * 100}%;width:${r.d / cols * 100}%"></span></div></li>`;
+    }).join('');
+    axis.innerHTML = Array.from({ length: cols }, (_, i) => `<span>${new Date(y, m + i, 1).getMonth() + 1}月</span>`).join('');
+    const arr = new Date(y, m + Math.ceil(end), 1);
+    $('#simArrive').textContent = ym(arr) + 'ごろ';
+    $('#simDur').textContent = `面接から約${Math.ceil(end)}か月`;
+  }
+  $('#simForm').addEventListener('change', sim);
+  sim();
+
+  /* news tabs */
+  const nTabs = $$('.tabs [role=tab]'), nItems = $$('#newsList li');
+  nTabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      nTabs.forEach(x => { x.setAttribute('aria-selected', x === t); x.tabIndex = x === t ? 0 : -1; });
+      nItems.forEach(li => li.hidden = !(t.dataset.n === 'all' || li.dataset.n === t.dataset.n));
+    });
+    t.addEventListener('keydown', e => {
+      const d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+      if (!d) return; e.preventDefault();
+      const n = nTabs[(i + d + nTabs.length) % nTabs.length]; n.focus(); n.click();
+    });
+  });
+
+  /* contact dialog */
+  const dlg = $('#contact'), form = $('#cform'), done = $('#cDone');
+  const pages = $$('[data-step]', form), stepLis = $$('.steps li', form);
+  const back = $('#cBack'), next = $('#cNext');
+  let st = 0, opener;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function setStep(n) {
+    st = n;
+    pages.forEach((p, i) => p.hidden = i !== n);
+    stepLis.forEach((l, i) => l.classList.toggle('is-on', i <= n));
+    back.hidden = n === 0;
+    next.textContent = n === 2 ? '予約を送信する' : '次へ進む';
+    const first = pages[n].querySelector('input,textarea');
+    if (first) setTimeout(() => first.focus(), 30);
+  }
+  function openDlg(e) {
+    e && e.preventDefault();
+    opener = document.activeElement;
+    form.hidden = false; done.hidden = true; form.reset(); setStep(0);
+    $$('.field', form).forEach(f => f.classList.remove('is-err')); $('#kindErr').classList.remove('is-show');
+    dlg.showModal();
+  }
+  $$('[data-open-contact]').forEach(b => b.addEventListener('click', openDlg));
+  $$('[data-close]', dlg).forEach(b => b.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => opener && opener.focus && opener.focus());
+  back.addEventListener('click', () => setStep(st - 1));
+  const validField = (id, test) => {
+    const el = $(id), f = el.closest('.field'), ok = test(el.value.trim());
+    f.classList.toggle('is-err', !ok); el.setAttribute('aria-invalid', !ok);
+    return ok;
+  };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (st === 0) {
+      const ok = $$('input[name=kind]:checked', form).length > 0;
+      $('#kindErr').classList.toggle('is-show', !ok);
+      if (ok) setStep(1);
+    } else if (st === 1) {
+      const a = validField('#f-co', v => v.length > 0);
+      const b = validField('#f-nm', v => v.length > 0);
+      const c = validField('#f-em', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      if (!(a && b && c)) { $('.field.is-err input', form).focus(); return; }
+      const kinds = $$('input[name=kind]:checked', form).map(x => x.value).join('、');
+      const rows = [['ご相談内容', kinds], ['詳しい内容', $('#f-memo').value || '—'], ['会社名', $('#f-co').value], ['ご担当者名', $('#f-nm').value], ['メール', $('#f-em').value], ['電話番号', $('#f-tel').value || '—']];
+      $('#confirmTbl').innerHTML = rows.map(r => `<tr><th scope="row">${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('');
+      setStep(2);
+    } else {
+      next.disabled = true; next.textContent = '送信しています…';
+      setTimeout(() => { next.disabled = false; form.hidden = true; done.hidden = false; $('button', done).focus(); }, 900);
+    }
+  });
+})();
+</script>
+</body>
+</html>
