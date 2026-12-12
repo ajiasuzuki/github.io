@@ -826,7 +826,7 @@ dialog.contact[open]{animation:dlg .45s var(--ease)}
         <ol class="lines" id="lines"></ol>
         <p class="point" id="scenePoint"></p>
         <div class="stage-foot">
-          <p id="voiceNote">音声はお使いのブラウザの読み上げ機能を使っています。</p>
+          <p id="voiceNote">会話の音声は、AI音声（ElevenLabs）で作成しています。</p>
           <button class="btn btn-ink" type="button" id="playAll"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>会話を通して聞く</button>
         </div>
       </div>
@@ -1214,7 +1214,7 @@ dialog.contact[open]{animation:dlg .45s var(--ease)}
     { k: 'ask', t: '指示を聞き返す', s: '3〜4か月目', lines: [
       ['班長', 'この部品を、あそこの棚に置いてください。', 'Pakilagay po ang piyesang ito sa istante roon.'],
       ['生徒', 'すみません、もう一度お願いします。どの棚ですか。', 'Paumanhin po, pakiulit po. Aling istante po?'],
-      ['班長', '青い棚です。いちばん上の段に置いてください。', 'Sa asul na istante. Ilagay po sa pinakamataas na patong.'],
+      ['班長', '青色の棚です。いちばん上の段に置いてください。', 'Sa asul na istante. Ilagay po sa pinakamataas na patong.'],
       ['生徒', '青い棚の、いちばん上ですね。わかりました。', 'Sa pinakamataas ng asul na istante po. Naintindihan ko po.']
     ], p: '<b>ポイント：</b>分からないまま「はい」と答えないこと。聞き返す言葉を、場面ごとに体で覚えるまで練習します。' },
     { k: 'warn', t: 'ヒヤリハットを報告する', s: '3〜4か月目', lines: [
@@ -1231,22 +1231,41 @@ dialog.contact[open]{animation:dlg .45s var(--ease)}
     ], p: '<b>ポイント：</b>体調が悪くても我慢してしまうことがないよう、症状といつからかを伝える言葉を、病院のかかり方とあわせて学びます。' }
   ];
   const sceneBox = $('#scenes'), linesBox = $('#lines'), stage = $('#stage');
+  /* voice: pre-recorded ElevenLabs audio, browser speech as fallback */
   const synth = 'speechSynthesis' in window ? speechSynthesis : null;
   let jaVoice = null;
   const pickVoice = () => { if (!synth) return; jaVoice = synth.getVoices().find(v => /^ja/i.test(v.lang)) || null; };
   if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener('voiceschanged', pickVoice); }
-  if (!synth) $('#voiceNote').textContent = 'お使いのブラウザでは音声の再生ができません。会話の文字はそのままご覧いただけます。';
-  let queue = [], playing = false;
-  function speak(i, chain) {
-    if (!synth) return;
-    const items = $$('.bubble', linesBox);
-    items.forEach(b => b.classList.remove('is-speaking'));
-    if (i >= items.length) { playing = false; return; }
-    const u = new SpeechSynthesisUtterance(scenes[curScene].lines[i][1]);
+  const audio = new Audio();
+  let token = 0;
+  function stopAll() {
+    token++; audio.pause(); synth && synth.cancel();
+    $$('.bubble', linesBox).forEach(b => b.classList.remove('is-speaking'));
+  }
+  function fallback(text, done) {
+    if (!synth) { done(); return; }
+    const u = new SpeechSynthesisUtterance(text);
     u.lang = 'ja-JP'; u.rate = .9; if (jaVoice) u.voice = jaVoice;
-    u.onstart = () => items[i].classList.add('is-speaking');
-    u.onend = () => { items[i].classList.remove('is-speaking'); if (chain && playing) setTimeout(() => speak(i + 1, true), 350); };
+    u.onend = done; u.onerror = done;
     synth.speak(u);
+  }
+  function speak(i, chain, tk = token) {
+    if (tk !== token) return;
+    const items = $$('.bubble', linesBox);
+    if (i >= items.length) return;
+    items.forEach(b => b.classList.remove('is-speaking'));
+    items[i].classList.add('is-speaking');
+    let finished = false;
+    const done = () => {
+      if (finished || tk !== token) return; finished = true;
+      items[i].classList.remove('is-speaking');
+      if (chain) setTimeout(() => speak(i + 1, true, tk), 450);
+    };
+    const text = scenes[curScene].lines[i][1];
+    audio.onended = done;
+    audio.onerror = () => { if (tk === token && !finished) fallback(text, done); };
+    audio.src = `audio/t${curScene}-${i}.mp3`;
+    audio.play().catch(() => { if (tk === token && !finished) fallback(text, done); });
   }
   let curScene = 0;
   scenes.forEach((s, i) => {
@@ -1257,15 +1276,15 @@ dialog.contact[open]{animation:dlg .45s var(--ease)}
     sceneBox.appendChild(b);
   });
   function showScene(i) {
-    curScene = i; playing = false; synth && synth.cancel();
+    stopAll(); curScene = i;
     $$('button', sceneBox).forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
     const s = scenes[i];
     $('#sceneTitle').textContent = s.t;
-    linesBox.innerHTML = s.lines.map((l, j) => `<li class="line ${l[0] === '生徒' ? 'me' : ''}" style="animation-delay:${j * 90}ms"><span class="who">${l[0]}</span><div class="bubble"><p class="ja">${l[1]}</p><p class="tl" lang="tl">${l[2]}</p>${synth ? `<button type="button" aria-label="「${l[1]}」を再生" data-i="${j}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>` : ''}</div></li>`).join('');
+    linesBox.innerHTML = s.lines.map((l, j) => `<li class="line ${l[0] === '生徒' ? 'me' : ''}" style="animation-delay:${j * 90}ms"><span class="who">${l[0]}</span><div class="bubble"><p class="ja">${l[1]}</p><p class="tl" lang="tl">${l[2]}</p><button type="button" aria-label="「${l[1]}」を再生" data-i="${j}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button></div></li>`).join('');
     $('#scenePoint').innerHTML = s.p;
   }
-  linesBox.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; playing = false; synth.cancel(); speak(+b.dataset.i, false); });
-  $('#playAll').addEventListener('click', () => { if (!synth) return; synth.cancel(); playing = true; speak(0, true); });
+  linesBox.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; stopAll(); speak(+b.dataset.i, false); });
+  $('#playAll').addEventListener('click', () => { stopAll(); speak(0, true); });
   $('#tlToggle').addEventListener('change', e => stage.classList.toggle('show-tl', e.target.checked));
   $$('button', sceneBox).forEach((b, i) => b.addEventListener('keydown', e => { const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = (i + d + scenes.length) % scenes.length; showScene(n); $$('button', sceneBox)[n].focus(); }));
   showScene(0);
